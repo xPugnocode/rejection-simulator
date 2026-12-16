@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejection Simulator</title>
+<link rel="stylesheet" href="shared/home.css">
+<script src="shared/schools.js"></script>
+<script src="shared/sim.js"></script>
+</head>
+<body>
+<h1>Rejection Simulator</h1>
+<form id="setup">
+  <div class="row"><label for="school">School</label><select id="school"></select></div>
+  <div class="row"><label for="round">Round</label><select id="round"></select></div>
+  <div class="row"><label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off"></div>
+  <div class="row"><label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off"></div>
+  <button type="submit">Log in</button>
+</form>
+<script>
+const $ = (id) => document.getElementById(id);
+
+function showRounds() {
+  const { rounds } = schools.find((s) => s.id === $("school").value);
+  $("round").replaceChildren(...Object.entries(rounds).map(([key, label]) => new Option(label, key)));
+}
+
+$("school").replaceChildren(...schools.map((s) => new Option(s.name, s.id)));
+
+// Bring back whatever was entered last time in this tab.
+if (schools.some((s) => s.id === store.get("school", ""))) $("school").value = store.get("school", "");
+showRounds();
+if ([...$("round").options].some((o) => o.value === store.get("round", ""))) $("round").value = store.get("round", "");
+$("name").value = store.get("name", "");
+$("email").value = store.get("email", "");
+
+$("school").addEventListener("change", showRounds);
+$("setup").addEventListener("submit", (e) => {
+  e.preventDefault();
+  for (const id of ["school", "round", "name", "email"]) store.set(id, $(id).value.trim());
+  location.href = `schools/${$("school").value}/login.html`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NYU Applicant Portal (Simulator)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather&amp;family=Montserrat:wght@400;700&amp;family=Work+Sans:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="shell.js"></script>
+</head>
+<body data-school="nyu">
+<main>
+  <div class="session"><span data-fill="name">John Doe</span> <a href="login.html">Logout</a></div>
+  <h1>NYU Applicant Portal</h1>
+  <section class="update">
+    <h2>Status Update</h2>
+    <p>New updates to your application were posted <span data-fill="today"></span>.</p>
+    <p><a href="decision.html">Click here to view your admissions decision &gt;&gt;</a></p>
+  </section>
+  <h2>Application Information</h2>
+  <table>
+    <tr><th>Name</th><td data-fill="name">John Doe</td></tr>
+    <tr><th>Email</th><td data-fill="email">johndoe@example.com</td></tr>
+    <tr><th>Term</th><td>Fall <span data-fill="entry"></span></td></tr>
+    <tr><th>Decision Plan</th><td data-fill="round"></td></tr>
+  </table>
+</main>
+</body>
+</html>

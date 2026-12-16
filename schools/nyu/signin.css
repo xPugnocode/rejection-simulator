@@ -1,0 +1,35 @@
+/* Measured from NYU's public sign-in page. */
+
+* { box-sizing: border-box; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: #330662 url(assets/signin-background.png) center / cover; color: #1b1b1b; font: 15px/20px "Segoe UI", "Open Sans", sans-serif; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 440px; margin: 0 auto; padding: 20px 0; }
+a { color: #57068c; text-decoration: none; border-bottom: 1px solid rgba(87, 6, 140, .4); }
+p { margin: 0 0 16px; }
+
+.card { padding: 44px 44px 36px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.logo { display: block; height: 36px; }
+.who { margin: 16px 0 -4px; }
+.who a { margin-right: 6px; border: 0; color: inherit; }
+h1 { margin: 16px 0 12px; font-size: 24px; font-weight: 600; line-height: 28px; }
+.card input { display: block; width: 348px; max-width: calc(100% - 4px); height: 36px; margin: 0 2px; padding: 6px 10px 6px 0; border: 0; border-bottom: 1px solid #1b1b1b; outline: 0; background: none; color: inherit; font: inherit; }
+.forgot { display: inline-block; margin: 17px 2px 0; font-size: 13px; line-height: 18px; }
+.card button { display: block; width: 108px; height: 32px; margin: 16px 0 68px auto; border: 1px solid #57068c; background: #fff; color: #57068c; font: inherit; cursor: pointer; }
+.card p:last-child { margin: 0; }
+
+.options { display: flex; align-items: center; gap: 16px; height: 48px; margin-top: 20px; padding: 0 48px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.options svg { width: 24px; height: 24px; fill: none; stroke: #444; stroke-width: 1.5; }
+
+.signin-footer { height: 29px; padding: 0 8px; background: #57068c; font-size: 12px; line-height: 28px; text-align: right; }
+.signin-footer a { margin: 0 0 0 19px; border: 0; color: #fff; }
+.signin-footer .dots { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+
+@media (max-width: 600px) {
+  body { background: #fff; }
+  main { display: block; width: auto; padding: 0; }
+  .card { padding: 24px 24px 0; box-shadow: none; }
+  .card input { width: calc(100% - 4px); }
+  .card button { margin-bottom: 24px; }
+  .options { margin: 0 24px 24px; padding: 0 28px; border: 1px solid #999; box-shadow: none; }
+  .signin-footer { padding: 0 24px; text-align: left; }
+  .signin-footer a { margin: 0 19px 0 0; }
+}

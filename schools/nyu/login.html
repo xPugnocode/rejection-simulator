@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in to your account (Simulator)</title>
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="signin.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="signin.js"></script>
+</head>
+<body data-school="nyu">
+<main>
+  <!-- The field is locked on purpose so nobody types real credentials here. -->
+  <form class="card" action="password.html">
+    <img class="logo" src="assets/signin-logo.png" alt="NYU">
+    <h1>Sign in</h1>
+    <input type="email" data-fill="netid" aria-label="NetID@nyu.edu" readonly>
+    <a class="forgot" href="#">Forgotten or expired password?</a>
+    <button type="submit">Next</button>
+    <p><strong>ATTENTION: Do not use your personal email.</strong></p>
+    <p><strong>Sign in with your NetID followed by @nyu.edu (NetID@nyu.edu), then your NYU password.</strong> <a href="#">Need Help?</a></p>
+    <p><a href="#">Review troubleshooting tips</a>.</p>
+    <p>By logging in, you agree to abide by the <a href="#">Policy on Responsible Use of NYU Computers and Data</a>.</p>
+    <p><a href="#">Accessibility</a></p>
+    <p>When using a public or shared computer, quitting your browser does not securely log you out. <a href="#">You must sign or log out of your NYU account.</a></p>
+  </form>
+  <div class="options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="6.2" cy="6.2" r=".8"/><path d="M12.5 12.3 22 21.500V23h-4v-2.500h-2.500V18H13l-2.3-4.3"/></svg>Sign-in options</div>
+</main>
+</body>
+</html>

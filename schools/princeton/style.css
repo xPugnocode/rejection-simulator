@@ -1,0 +1,86 @@
+/* Measured from the public login page at apply.princeton.edu. Its custom fonts
+   don't load there, so the live page shows the browser's serif and sans-serif. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: #212529; font: 18px/27px sans-serif; overflow-x: hidden; }
+a { color: inherit; font-weight: 700; letter-spacing: .8px; text-decoration: underline #e77500; text-underline-offset: 3px; }
+p { margin: 0 0 27px; }
+
+/* ---------- header ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 9; height: 75px; background: #fff; }
+.site-header .wrap { display: flex; padding: 11px 7px 0; }
+.logo img { display: block; height: 43px; }
+.arrow { width: 24px; height: 18.5px; margin: 3px 0 0 6px; padding: 5px; }
+.menu { width: 24px; height: 30px; margin: 13px 0 0 auto; padding: 0; border: 0; background: none; cursor: pointer; }
+.menu i { display: block; height: 2px; margin-bottom: 6px; background: #000; }
+.menu i:nth-child(even) { margin-left: 4px; }
+
+/* ---------- main ---------- */
+main { margin: 76px 0 9px; padding: 34px 9px 15px; border: 2px solid #e77500; }
+h1 { margin: 0 0 48px; font: 500 32px/62px serif; }
+.success { margin: 55px 0 87px; padding: 10px 10px 10px 15px; border-left: 5px solid #529214; background: #e6efc2; color: #000; }
+
+/* ---------- login ---------- */
+.login { margin: 0 0 113px 30px; }
+.login label { display: block; padding: 0 2px; background: #ccc; font-weight: 700; }
+.login .field { padding: 4px 5px; }
+.login input { width: 200px; height: 24px; padding: 2px 3px; border: 1px solid #999; border-radius: 0; background: #fff; color: #000; font: inherit; }
+.login .forgot { margin-left: 15px; }
+.login button { width: 80px; height: 32px; margin-top: 60px; padding: 0 5px; border: 1px solid #000; border-radius: 0; background: #efefef; color: #000; font: 18px Arial, Helvetica, sans-serif; letter-spacing: .8px; text-align: left; cursor: pointer; }
+
+/* ---------- portal ---------- */
+.session { float: right; font-size: 16px; }
+.session a { margin-left: 8px; font-size: 13px; }
+.status { clear: both; }
+.status h1 { margin-bottom: 14px; line-height: 1.3; }
+.update { padding: 8px 10px; background: #ffc; }
+.update h2 { margin: 0 0 12px; font: 700 18px/27px sans-serif; }
+.update p { margin: 0; }
+.account-tools { margin: 48px 0 90px; text-align: center; }
+.account-tools > * { display: inline-block; margin: 0 7px; }
+
+/* ---------- letter ---------- */
+.letter { max-width: 980px; margin: 0 auto; clear: both; }
+.letter .wordmark { display: block; width: 360px; max-width: 80%; margin: 40px auto 56px; }
+.return { max-width: 980px; margin: 40px auto; }
+
+/* ---------- footer ---------- */
+.site-footer { background: #000; color: #fff; text-align: center; }
+.site-footer a { text-underline-offset: 6px; }
+.footer-links { padding: 40px 15px 37px; }
+.footer-logo img { width: 200px; height: 75px; }
+.site-footer nav { padding: 24px 0 24px; }
+.site-footer nav a { display: block; width: max-content; margin: 0 auto 14px; text-transform: uppercase; }
+.social a { display: inline-block; margin: 0 10px; }
+.social svg { display: block; width: 24px; height: 24px; fill: #fff; }
+.copyright { padding: 20px 15px 10px; position: relative; }
+.copyright::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw; border-top: 2px solid #e77500; }
+.copyright p { margin: 0 0 16px; }
+
+@media (min-width: 992px) {
+  .wrap { width: 1140px; max-width: calc(100% - 20px); margin: 0 auto; }
+  .site-header .wrap { padding: 11px 12px 0; }
+  .logo img { height: 55px; }
+  .arrow { margin-top: 11px; }
+
+  main { width: 1140px; max-width: calc(100% - 20px); min-height: 804px; margin: 96px auto 32px; padding: 35px 31.5px 13px; }
+  h1 { font-size: 32.43px; }
+
+  .login { margin: 0 0 113px 50px; }
+  .login .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; height: 35px; margin-left: 55px; }
+  .login label { padding: 0; background: none; font-weight: 400; }
+  .login .field { padding: 0; }
+  .login button { margin-top: 77px; }
+
+  .site-footer { text-align: left; }
+  .footer-links { display: grid; grid-template-columns: 230px 1fr; padding: 40px 0 40px; }
+  .footer-logo { margin-left: -12px; height: 75px; }
+  .site-footer nav { padding: 24px 0 0; margin-left: -13px; }
+  .site-footer nav a { display: inline; margin: 0 30px 0 0; }
+  .social { display: flex; gap: 20px; grid-column: 1 / -1; margin: 35px 0 0 13px; }
+  .social a { margin: 0; }
+  .copyright { display: flex; justify-content: space-between; padding: 22px 12px 20px; }
+}
+
+@media print { .site-header, .site-footer, .session, .return { display: none; } main { border: 0; margin: 0; } }

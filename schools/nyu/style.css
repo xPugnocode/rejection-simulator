@@ -1,0 +1,95 @@
+/* Measured from connect.nyu.edu. Work Sans stands in for NYU Perstare, and
+   Montserrat for the Gotham used in the portal's headings and tables. */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #6d6d6d; font: 15px/30px "Work Sans", Helvetica, Arial, sans-serif; }
+a { color: #57068c; text-underline-offset: 2px; }
+p { margin: 0 0 20px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+/* ---------- header ---------- */
+.site-header a { text-decoration: none; font-size: 16px; line-height: 20px; }
+.top { display: flex; align-items: center; height: 48px; color: #000; font-size: 16px; }
+.top a { margin-left: 25px; }
+.top strong + a { margin-left: 16px; }
+.top .home { align-self: flex-start; width: 190px; height: 47px; margin-left: auto; background: #8900e1; color: #fff; font-weight: 500; line-height: 47px; text-align: center; }
+.bar { background: #57068c; border-bottom: 1px solid #7b5aa6; }
+.bar .wrap { display: flex; align-items: center; height: 114px; }
+.bar .logo { width: 133px; height: 45px; }
+.bar nav { display: flex; gap: 45px; margin-left: 46px; }
+.bar nav a { color: #fff; font-weight: 500; }
+.burger { display: none; }
+.search { display: flex; width: 310px; height: 45px; margin-left: auto; background: #fff; line-height: 44px; }
+.search span { flex: 1; padding: 0 10px; }
+.search i { display: grid; place-items: center; width: 45px; background: #220337; }
+.search svg { width: 20px; fill: none; stroke: #fff; stroke-width: 2.5; }
+.crumbs { background: #220337; }
+.crumbs .wrap { display: flex; align-items: center; height: 57px; }
+.crumbs svg { width: 26px; margin-right: 14px; fill: #fff; }
+.crumbs a { color: #fff; font-size: 14px; }
+.crumbs a + a::before { content: "\203a"; margin: 0 11px; color: #9d9d9d; font-size: 18px; }
+
+/* ---------- portal ---------- */
+main { min-height: 560px; max-width: 1200px; margin: 64px auto 75px; padding: 10px; }
+h1 { margin: 0 0 32px; color: #000; font-size: 48px; font-weight: 700; line-height: 60px; }
+h2 { margin: 0 0 14px; color: #57068c; font: 700 30px/38px Montserrat, sans-serif; }
+.session { float: right; }
+.session a { margin-left: 10px; }
+.update { max-width: 900px; margin-bottom: 48px; padding: 0 0 6px; background: #ffc; font-family: Montserrat, sans-serif; }
+.update h2 { margin-bottom: 8px; }
+.update p { margin-bottom: 8px; }
+.update a { font-weight: 700; text-decoration: none; text-transform: uppercase; }
+table { width: 100%; max-width: 900px; border-collapse: collapse; font: 14px/22px Montserrat, sans-serif; }
+th, td { padding: 5px 6px; border-bottom: 1px solid #ccc; text-align: left; }
+th { width: 220px; background: #ebebeb; }
+
+/* ---------- letter ---------- */
+.letter { max-width: 900px; font-family: Montserrat, sans-serif; }
+.letter .date { display: flex; justify-content: space-between; margin-bottom: 26px; }
+.back { margin-top: 44px; }
+
+/* ---------- footer ---------- */
+.site-footer { background: #220337; font-size: 15px; line-height: 19px; }
+.site-footer a { color: #b8b8b8; text-decoration: none; }
+.site-footer h6 { margin: 0 0 18px; color: #fff; font-size: 16px; letter-spacing: .5px; text-transform: uppercase; }
+.footer-menu { display: flex; gap: 87px; padding-top: 29px; padding-bottom: 30px; }
+.footer-menu a { color: #fff; }
+.footer-columns { display: grid; grid-template-columns: 20.66% 50.7% 1fr; }
+.footer-columns > div { min-height: 200px; padding-top: 30px; border-top: 1px solid #351a49; }
+.footer-columns > div + div { padding-left: 36px; border-left: 1px solid #351a49; }
+.social { display: flex; gap: 10px; margin-bottom: 20px; }
+.social svg { display: block; width: 21px; height: 21px; fill: #fff; overflow: visible; }
+.social .line { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.more { font-weight: 700; }
+.here div { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 21px; padding-top: 8px; }
+.campuses a { display: block; margin: 0 0 21px; }
+.campuses h6 { margin-bottom: 33px; }
+.base { background: #000; border-top: 1px solid #5c5c5c; color: #fff; }
+.base .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 94px; }
+.base strong { font-size: 16px; }
+.base strong::after { content: "|"; margin: 0 15px; }
+.base a { margin-right: 11px; color: #fff; }
+.rights { font: 15px/24px "Merriweather", Georgia, serif; font-size: 14px; }
+
+@media (max-width: 1000px) {
+  .top, .crumbs, .bar nav, .search { display: none; }
+  .bar { border: 0; }
+  .bar .wrap { height: 50px; padding: 0; }
+  .burger { display: grid; place-items: center; width: 50px; height: 50px; background: #8900e1; color: #fff; font-size: 26px; }
+  /* Phones show only the wordmark, without the torch. */
+  .bar .logo { width: 62px; height: 34px; margin-left: 6px; object-fit: cover; object-position: right; }
+  main { margin: 40px 0; padding: 10px 25px; min-height: 420px; }
+  h1 { font-size: 32px; line-height: 40px; }
+  h2 { font-size: 24px; line-height: 32px; }
+  .session { float: none; margin-bottom: 20px; }
+  th { width: 45%; }
+  .footer-menu { flex-wrap: wrap; gap: 16px 28px; }
+  .footer-columns { grid-template-columns: 1fr; }
+  .footer-columns > div, .footer-columns > div + div { min-height: 0; padding: 24px 0; border-left: 0; }
+  .here { display: none; }
+  .base .wrap { display: block; padding: 20px 15px; }
+  .base strong { display: block; }
+  .base strong::after { content: none; }
+  .audiences { display: flex; flex-wrap: wrap; margin: 12px 0; }
+}
+@media print { .site-header, .site-footer, .session, .back, .date a { display: none; } main { margin: 0; } }

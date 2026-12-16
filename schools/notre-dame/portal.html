@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Application Status (Simulator)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Libre+Franklin:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="shell.js"></script>
+</head>
+<body data-school="notre-dame">
+<div class="site-content">
+  <div class="texture"></div>
+  <main>
+    <ul class="session"><li data-fill="name">John Doe</li><li><a href="login.html">Logout</a></li></ul>
+    <div class="content">
+      <h1>Application Status</h1>
+
+      <h2>Status Update</h2>
+      <p class="alert">An update to your application was last posted <span data-fill="today"></span>. <a href="decision.html">View Update &gt;&gt;</a></p>
+
+      <h2>Application Details</h2>
+      <dl class="summary">
+        <dt>Term</dt><dd>Fall <span data-fill="entry"></span></dd>
+        <dt>Applicant Type</dt><dd>First-Year</dd>
+        <dt>Decision Plan</dt><dd data-fill="round"></dd>
+      </dl>
+
+      <h2>Application Checklist</h2>
+      <table class="checklist">
+        <thead><tr><th>Status</th><th>Item</th></tr></thead>
+        <tbody>
+          <tr><td class="state">Received</td><td>Common Application</td></tr>
+          <tr><td class="state">Received</td><td>Notre Dame Writing Supplement</td></tr>
+          <tr><td class="state">Received</td><td>Official High School Transcript</td></tr>
+          <tr><td class="state">Received</td><td>Teacher Letter of Evaluation</td></tr>
+          <tr><td class="state">Received</td><td>Counselor Letter of Evaluation</td></tr>
+          <tr><td class="state">Received</td><td>Application Fee</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Application Updates</h2>
+      <p><a href="#">Submit an Application Update</a><br><a href="#">Self-Report Test Scores</a></p>
+
+      <h2>Financial Aid Checklist</h2>
+      <table class="checklist">
+        <thead><tr><th>Status</th><th>Item</th></tr></thead>
+        <tbody>
+          <tr><td class="state">Received</td><td>FAFSA</td></tr>
+          <tr><td class="state">Received</td><td>CSS Profile</td></tr>
+        </tbody>
+      </table>
+
+      <p class="account-tools"><strong>Account Tools:</strong><a href="#">Change Email Address</a><a href="#">Change Password</a><a href="login.html">Logout</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

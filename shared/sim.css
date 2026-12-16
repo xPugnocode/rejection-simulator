@@ -1,0 +1,12 @@
+/* The notice under every school's footer. */
+.sim-notice {
+  margin: 0;
+  padding: 10px 5vw;
+  background: #111;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.sim-notice a { color: #fff; }
+@media print { .sim-notice a { display: none; } }

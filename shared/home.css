@@ -1,0 +1,11 @@
+body { margin: 40px; color: #000; background: #fff; font: 15px/1.4 Arial, Helvetica, sans-serif; }
+h1 { margin: 0 0 20px; font-size: 22px; }
+.row { display: flex; align-items: center; margin-bottom: 10px; }
+label { width: 70px; }
+input, select { box-sizing: border-box; width: 240px; padding: 4px; font: inherit; }
+button { margin: 6px 0 0 70px; padding: 4px 16px; font: inherit; }
+
+@media (max-width: 480px) {
+  body { margin: 24px 16px; }
+  input, select { flex: 1; width: auto; min-width: 0; font-size: 16px; }
+}
