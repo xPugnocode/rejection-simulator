@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OAA - User Login (Simulator)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="oaap.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="oaap.js"></script>
+</head>
+<body data-school="walla-walla">
+<main class="signin">
+  <div class="caption"><h1>READY FOR WHAT’S NEXT?</h1><p>Career training and university transfer at a fraction of the cost</p></div>
+  <div class="panel">
+    <img class="brand" src="assets/sbctc.png" alt="Community and Technical Colleges Washington State Board">
+    <h2>Welcome!<span>Online Admissions Application Portal (OAAP) for Washington State Community and Technical Colleges</span></h2>
+    <!-- The field is locked on purpose so nobody types real credentials here. -->
+    <form action="password.html">
+      <label for="username"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zm4 1.2a8 8 0 0 1-8 0c-3.5.4-5 3-5 6.8 0 1.7 1 3 2.7 3h12.6c1.7 0 2.7-1.3 2.7-3 0-3.8-1.5-6.4-5-6.8z"/></svg>Username</label>
+      <input id="username" type="text" data-fill="netid" readonly>
+      <button type="submit">Log in</button>
+    </form>
+    <p class="links"><a href="#">If you do not have an existing account, click here to create one.</a><a href="#">Forgot my Username</a></p>
+    <p class="vendor">Powered by<img src="assets/ktech.png" alt="KTech Products"></p>
+  </div>
+</main>
+</body>
+</html>

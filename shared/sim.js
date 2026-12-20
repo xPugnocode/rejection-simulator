@@ -23,11 +23,11 @@ function typePassword(field) {
   }, 800);
 }
 
-// A made-up NYU login: the applicant's initials and four digits.
+// A made-up campus login: the applicant's initials and four digits.
 function netId(name) {
   const initials = name.toLowerCase().split(/\s+/).map((part) => part.replace(/[^a-z]/g, "").charAt(0)).join("").slice(0, 3);
   const digits = 1000 + [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9000, 7);
-  return `${initials || "jd"}${digits}@nyu.edu`;
+  return `${initials || "jd"}${digits}`;
 }
 
 // School pages set <body data-school="id"> and define `shell` in their shell.js.
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     name,
     first: name.split(/\s+/)[0],
     email: store.get("email", "johndoe@example.com"),
-    netid: netId(name),
+    netid: netId(name) + (school.netidDomain || ""),
     today: now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
     // From August on, applicants are applying for the following fall.
     entry: now.getFullYear() + (now.getMonth() >= 7 ? 1 : 0),
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-fill]").forEach((el) => {
     el[el.matches("input") ? "value" : "textContent"] = text[el.dataset.fill];
   });
-  document.querySelectorAll("[data-round]").forEach((el) => { el.hidden = el.dataset.round !== round; });
+  document.querySelectorAll("[data-round]").forEach((el) => { el.hidden = !el.dataset.round.split(" ").includes(round); });
 
   const password = document.querySelector("input[type=password]");
   if (password) typePassword(password);

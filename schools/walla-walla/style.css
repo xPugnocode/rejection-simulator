@@ -1,0 +1,53 @@
+/* The letter, on the college's own website. Besley stands in for its
+   Clarendon menu font. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #313131; font: 18px/27px "Sofia Sans", sans-serif; }
+img { display: block; }
+a { color: #000; }
+.icon { width: 24px; height: 24px; fill: currentColor; }
+.site-header { position: relative; height: 118px; background: #313131; }
+.site-header a { color: #fff; text-decoration: none; }
+.site-header img { position: absolute; top: 12px; left: 53px; width: 132px; height: 132px; }
+.top { display: flex; justify-content: space-between; height: 45px; padding: 0 84px 0 270px; background: #000; font-size: 15.5px; line-height: 45px; }
+.top a + a { margin-left: 23px; }
+.actions { font-weight: 700; text-transform: uppercase; }
+.main { display: flex; align-items: center; justify-content: space-between; height: 73px; padding: 0 78px 0 270px; font: 17.5px/24px Besley, serif; }
+.main .for-you { padding: 8px 18px; background: #ffd100; color: #000; font: 700 15.5px/24px "Sofia Sans", sans-serif; text-transform: uppercase; }
+
+main { max-width: 760px; margin: 0 auto; padding: 72px 20px 70px; }
+main p { margin: 0 0 18px; }
+h1 { margin: 0 0 26px; color: #000; font-size: 40px; font-weight: 900; line-height: 44px; text-transform: uppercase; }
+.return { margin: 36px 0 0; }
+
+.strip { display: flex; justify-content: center; align-items: center; height: 134px; background: #ffd100; font-size: 24px; font-weight: 600; }
+.strip a { padding: 20px 52px; border-left: 2px solid #fff; text-decoration: none; }
+.strip a:last-child { border-right: 2px solid #fff; }
+.site-footer { position: relative; display: grid; grid-template-columns: 180px 210px 1fr; gap: 44px 12px; padding: 38px 78px 30px 270px; background: #000; color: #fff; line-height: 22px; }
+.site-footer img { position: absolute; top: -40px; left: 78px; width: 150px; height: 150px; }
+.site-footer a { color: #fff; }
+.site-footer p { margin: 0; }
+.site-footer b { display: block; color: #ffd100; }
+.site-footer nav { text-align: right; font: 700 15px/30px Besley, serif; }
+.site-footer nav a { display: block; text-decoration: none; }
+.join { margin-left: -190px; white-space: nowrap; }
+.join div { display: flex; gap: 22px; margin-top: 12px; }
+.join a { color: #ffd100; }
+.legal { grid-column: 2 / -1; align-self: end; font-size: 15px; text-align: right; }
+.legal > * + * { margin-left: 8px; padding-left: 8px; border-left: 1px solid #fff; }
+@media (max-width: 1140px) {
+  .site-header { height: 84px; background: #000; }
+  .site-header img { top: 10px; left: 18px; width: 96px; height: 96px; }
+  .top { display: none; }
+  .main { justify-content: flex-end; height: 84px; padding: 0 18px; }
+  .main a:not(.for-you) { display: none; }
+  main { padding-top: 48px; }
+  .strip { height: 90px; font-size: 18px; }
+  .strip a { padding: 12px 18px; line-height: 22px; text-align: center; }
+  .site-footer { display: block; padding: 30px 20px; }
+  .site-footer img { position: static; width: 110px; height: 110px; margin-bottom: 20px; }
+  .site-footer p, .site-footer nav, .join { margin: 0 0 22px; text-align: left; }
+  .legal { text-align: left; }
+  .legal > * { display: block; width: fit-content; }
+  .legal > * + * { margin: 6px 0 0; padding: 0; border: 0; }
+}
+@media print { header, footer, .return { display: none; } }

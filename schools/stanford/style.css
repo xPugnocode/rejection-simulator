@@ -1,0 +1,44 @@
+body { font: 16px/21px "Source Sans 3", sans-serif; }
+a { color: #2e2d29; }
+h1 { margin: 0 0 9px; font-size: 56px; font-weight: 700; line-height: 71px; }
+.site-header { display: flex; align-items: center; height: 86px; padding: 0 55px; background: #b1040e; }
+.site-header img { width: 171px; height: 34px; margin-bottom: 8px; padding-right: 10px; border-right: 1px solid #f2f1eb; }
+.site-header a { margin: 8px 0 0 10px; color: #f2f1eb; font-size: 27px; font-weight: 300; line-height: 34px; text-decoration: none; }
+.site-nav { display: flex; gap: 45px; height: 37px; padding: 0 55px; background: #f2f1eb; font-size: 22.4px; line-height: 33px; }
+.site-nav a { color: #000; text-decoration: none; }
+.site-nav a:last-child { height: 35px; border-bottom: 2px solid #8c1515; color: #820000; }
+
+main { padding: 35px 70px 65px; }
+.login { --row: 34px; }
+.login label { color: #696969; }
+.login input { height: 26px; font: 16px "Source Sans 3", sans-serif; }
+.login button { width: 69px; height: 28px; font: 700 16px/12px "Source Sans 3", sans-serif; }
+.account { margin-top: 30px; }
+.account h2 { margin: 0 0 8px; font-size: 22px; }
+
+.local { display: grid; grid-template-columns: 270px 270px 170px 370px; gap: 0 30px; min-height: 221px; padding: 30px 55px 0; border-top: 1px solid #dcdad2; background: #f2f1eb; color: #5f574f; }
+.local h3 { margin: 0 0 5px; color: #820000; font-size: 16px; font-weight: 600; line-height: 16px; text-transform: uppercase; }
+.local a { display: block; color: inherit; line-height: 23px; text-decoration: none; }
+.social { display: flex; gap: 4px; margin: 0; }
+.social img { width: 33px; height: 33px; }
+.local .buttons a { height: 44px; margin-bottom: 5px; padding: 0 18px; border-radius: 3px; background: #d5d0c0; font-size: 17px; line-height: 44px; }
+.clery { grid-column: 1 / -1; align-self: end; margin: 28px 0 0; font-size: 12px; line-height: 15px; text-align: center; }
+.local .clery a { display: inline; line-height: 15px; }
+.global { display: flex; gap: 53px; min-height: 130px; padding: 27px 92px 0; background: #8c1515; color: #fff; font-weight: 300; line-height: 24px; }
+.global img { width: 120px; height: 56px; }
+.global p { margin: 2px 0 3px; }
+.global a { margin-right: 15px; color: #fff; text-decoration: none; }
+.main-links { font-size: 17.6px; font-weight: 400; }
+@media (max-width: 1200px) {
+  .site-header { padding: 0 18px; height: 70px; }
+  .site-header img { width: 130px; height: 27px; }
+  .site-header a { font-size: 18px; line-height: 20px; }
+  .site-nav { gap: 24px; padding: 0 18px; font-size: 19px; }
+  main { padding: 24px 18px 48px; }
+  h1 { font-size: 38px; line-height: 48px; }
+  .local { display: block; padding: 24px 18px 8px; }
+  .local > div { margin-bottom: 22px; }
+  .global { display: block; padding: 24px 18px; }
+  .global img { margin-bottom: 14px; }
+  .global a { display: inline-block; }
+}

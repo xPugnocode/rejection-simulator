@@ -1,0 +1,38 @@
+body { font: 12px/14px Arial, sans-serif; }
+a { color: #00f; }
+h1 { margin: 0 0 10px; font-size: 18px; line-height: 21px; }
+.site-header { display: flex; align-items: center; height: 110px; padding: 0 53px; background: #fc0; }
+.site-header img { width: 178px; height: 58px; }
+.site-header a { margin: 2px 0 0 15px; padding: 8px 0 8px 20px; border-left: 1px solid #000; color: #000; font: 300 30px/40px "Source Sans 3", sans-serif; text-decoration: none; }
+
+main { max-width: 930px; min-height: 447px; margin: 0 auto; padding: 55px 0 60px; }
+.login { --row: 69px; --action: 33px; }
+.login .row { grid-template-columns: 158px 1fr; }
+.login input { height: 45px; border-color: #bbb; padding: 0 10px; }
+.login .forgot { margin-left: 23px; }
+.login button { width: 94px; height: 33px; margin-left: 8px; border: 1px solid #ccc; border-radius: 3px; background: #900; color: #fff; }
+.update, .letter, .tools, .session, .return { font-size: 14px; line-height: 21px; }
+
+.site-footer { padding: 50px 53px 30px; background: #fc0; font: 12px/14px "Source Sans 3", sans-serif; }
+.site-footer a { color: #000; }
+.site-footer img { width: 273px; }
+.site-footer .campus { margin: 33px 0 42px; font-size: 14px; line-height: 24px; }
+.site-footer p { margin: 0 0 10px; }
+.campus > * { display: table; }
+.campus b { margin-bottom: 10px; }
+.campus a + a { margin-top: 10px; }
+.row-links { display: grid; grid-template-columns: 342px 226px 1fr; min-height: 66px; }
+.row-links p a:not(:last-child)::after { content: "|"; display: inline-block; margin: 0 15px; text-decoration: none; }
+.social { display: flex; gap: 24px; margin-top: 6px; }
+.site-footer .social a { width: 30px; padding-left: 4px; color: #900; }
+.row-links .copyright { width: 205px; font: 12px/18px serif; }
+@media (max-width: 960px) {
+  .site-header { height: 80px; padding: 0 18px; }
+  .site-header img { width: 112px; height: 37px; }
+  .site-header a { margin-left: 10px; padding: 4px 0 4px 10px; font-size: 18px; line-height: 24px; }
+  main { padding: 30px 18px 40px; min-height: 0; }
+  .login .forgot { margin: 8px 0 0 10px; }
+  .site-footer { padding: 30px 18px; }
+  .row-links { display: block; }
+  .row-links p { margin: 16px 0; line-height: 20px; }
+}

@@ -1,0 +1,26 @@
+/* Archivo stands in for Acumin. */
+body { letter-spacing: .25px; color: #343a40; font: 17px/27px Archivo, Arial, sans-serif; }
+a { color: #002d72; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+h1 { margin: 0 0 2px; color: #002d72; font: 700 40px/45px "Vesper Libre", serif; }
+.site-header { height: 110px; padding: 18px 24px; border-bottom: 2px solid #001f4e; background: #002d72; }
+.site-header img { width: 220px; height: 69px; }
+
+main { max-width: 979px; min-height: 484px; margin: 0 auto; padding: 40px 0 32px; }
+.login { --row: 35px; --action: 21px; }
+.success { --gap: 22px; }
+.login button { width: 200px; height: 46px; margin-left: 282px; border: 2px solid #fff; border-radius: 23px; background: #002d72; color: #fff; font: 700 17px "Archivo Narrow", sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+.help { margin: 51px 0 0; }
+
+.site-footer { display: flex; justify-content: space-between; align-items: center; padding: 24px; background: #001f4e; font-size: 15.5px; line-height: 23px; }
+.site-footer img { width: 200px; height: 66px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }
+.site-footer a { color: #fff; }
+.social { display: flex; gap: 16px; }
+.site-footer .social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #001f4e; }
+.social .icon { width: 19px; height: 19px; }
+@media (max-width: 1020px) {
+  main { min-height: 0; padding: 26px 18px 36px; }
+  .login button { margin-left: 0; }
+  .site-footer { display: block; }
+  .social { margin-top: 22px; }
+}

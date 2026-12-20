@@ -1,22 +1,118 @@
-// Every school on the home page. `id` is the folder name under schools/.
-// Round keys match data-round="..." in that school's letter.
+// Every school on the home page, in alphabetical order. `id` is the folder name
+// under schools/ and the logo name in shared/logos/. `colors` are for the home page's
+// button: background, lettering. Round keys match data-round="..." in that school's letter.
 const schools = [
+  {
+    id: "cornell",
+    name: "Cornell",
+    fullName: "Cornell University",
+    colors: ["#b31b1b", "#fff"],
+    rounds: { ed: "Early Decision", rd: "Regular Decision" },
+  },
+  {
+    id: "duke",
+    name: "Duke",
+    fullName: "Duke University",
+    colors: ["#012169", "#fff"],
+    rounds: { ed: "Early Decision", rd: "Regular Decision" },
+  },
+  {
+    id: "harvard",
+    name: "Harvard",
+    fullName: "Harvard University",
+    colors: ["#a51c30", "#fff"],
+    rounds: { rea: "Restrictive Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "johns-hopkins",
+    name: "Johns Hopkins",
+    fullName: "Johns Hopkins University",
+    colors: ["#002d72", "#fff"],
+    rounds: { ed1: "Early Decision I", ed2: "Early Decision II", rd: "Regular Decision" },
+  },
+  {
+    id: "northwestern",
+    name: "Northwestern",
+    fullName: "Northwestern University",
+    colors: ["#4e2a84", "#fff"],
+    rounds: { ed: "Early Decision", rd: "Regular Decision" },
+  },
   {
     id: "notre-dame",
     name: "Notre Dame",
     fullName: "the University of Notre Dame",
+    colors: ["#0c2340", "#fff"],
     rounds: { rea: "Restrictive Early Action", rd: "Regular Decision" },
-  },
-  {
-    id: "princeton",
-    name: "Princeton",
-    fullName: "Princeton University",
-    rounds: { scea: "Single-Choice Early Action", rd: "Regular Decision" },
   },
   {
     id: "nyu",
     name: "NYU",
     fullName: "New York University",
+    colors: ["#57068c", "#fff"],
     rounds: { ed1: "Early Decision I", ed2: "Early Decision II", rd: "Regular Decision" },
+    netidDomain: "@nyu.edu",
+  },
+  {
+    id: "princeton",
+    name: "Princeton",
+    fullName: "Princeton University",
+    colors: ["#e77500", "#000"],
+    rounds: { scea: "Single-Choice Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "rice",
+    name: "Rice",
+    fullName: "Rice University",
+    colors: ["#00205b", "#fff"],
+    rounds: { ed1: "Early Decision I", ed2: "Early Decision II", rd: "Regular Decision" },
+  },
+  {
+    id: "stanford",
+    name: "Stanford",
+    fullName: "Stanford University",
+    colors: ["#8c1515", "#fff"],
+    rounds: { rea: "Restrictive Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "upenn",
+    name: "UPenn",
+    fullName: "the University of Pennsylvania",
+    colors: ["#011f5b", "#fff"],
+    rounds: { ed: "Early Decision", rd: "Regular Decision" },
+  },
+  {
+    id: "usc",
+    name: "USC",
+    fullName: "the University of Southern California",
+    colors: ["#990000", "#ffcc00"],
+    rounds: { ed: "Early Decision", ea: "Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "uva",
+    name: "UVA",
+    fullName: "the University of Virginia",
+    colors: ["#232d4b", "#fff"],
+    rounds: { ed: "Early Decision", ea: "Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "walla-walla",
+    name: "Walla Walla Community College",
+    fullName: "Walla Walla Community College",
+    colors: ["#000", "#fff"],
+    rounds: { open: "Open Access" },
+  },
+  {
+    id: "wisconsin",
+    name: "Wisconsin",
+    fullName: "the University of Wisconsin-Madison",
+    colors: ["#c5050c", "#fff"],
+    rounds: { ea: "Early Action", rd: "Regular Decision" },
+  },
+  {
+    id: "yale",
+    name: "Yale",
+    fullName: "Yale University",
+    colors: ["#00356b", "#fff"],
+    rounds: { scea: "Single-Choice Early Action", rd: "Regular Decision" },
   },
 ];

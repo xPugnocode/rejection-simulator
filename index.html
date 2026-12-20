@@ -3,42 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Rejection Simulator</title>
+<link rel="stylesheet" href="shared/tom-select/tom-select.min.css">
 <link rel="stylesheet" href="shared/home.css">
+<script src="shared/tom-select/tom-select.complete.min.js"></script>
 <script src="shared/schools.js"></script>
 <script src="shared/sim.js"></script>
 </head>
 <body>
 <h1>Rejection Simulator</h1>
 <form id="setup">
-  <div class="row"><label for="school">School</label><select id="school"></select></div>
-  <div class="row"><label for="round">Round</label><select id="round"></select></div>
-  <div class="row"><label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off"></div>
-  <div class="row"><label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off"></div>
+  <label for="school">School</label><select id="school"></select>
+  <label for="round">Round</label><select id="round"></select>
+  <label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off">
+  <label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off">
   <button type="submit">Log in</button>
 </form>
 <script>
 const $ = (id) => document.getElementById(id);
-
-function showRounds() {
-  const { rounds } = schools.find((s) => s.id === $("school").value);
-  $("round").replaceChildren(...Object.entries(rounds).map(([key, label]) => new Option(label, key)));
-}
-
-$("school").replaceChildren(...schools.map((s) => new Option(s.name, s.id)));
+const picked = () => schools.find((s) => s.id === $("school").value);
 
 // Bring back whatever was entered last time in this tab.
-if (schools.some((s) => s.id === store.get("school", ""))) $("school").value = store.get("school", "");
-showRounds();
-if ([...$("round").options].some((o) => o.value === store.get("round", ""))) $("round").value = store.get("round", "");
+const last = store.get("school", "");
+
+// The school menu is Tom Select: https://tom-select.js.org
+const row = ({ id, name }, escape) => `<div class="school"><img src="shared/logos/${id}.png" alt="">${escape(name)}</div>`;
+new TomSelect("#school", {
+  options: schools,
+  items: [schools.some((s) => s.id === last) ? last : schools[0].id],
+  valueField: "id",
+  labelField: "name",
+  searchField: ["name", "fullName"],
+  placeholder: "Search",
+  plugins: ["dropdown_input"],
+  render: { option: row, item: row, no_results: () => `<div class="no-results">No school found</div>` },
+  onDelete: () => false, // a school is always picked
+});
+
+function showSchool() {
+  const { rounds, colors: [background, lettering] } = picked();
+  $("round").replaceChildren(...Object.entries(rounds).map(([key, label]) => new Option(label, key)));
+  $("setup").style.setProperty("--school", background);
+  $("setup").style.setProperty("--lettering", lettering);
+}
+showSchool();
+if (store.get("round", "") in picked().rounds) $("round").value = store.get("round", "");
 $("name").value = store.get("name", "");
 $("email").value = store.get("email", "");
 
-$("school").addEventListener("change", showRounds);
+$("school").addEventListener("change", showSchool);
 $("setup").addEventListener("submit", (e) => {
   e.preventDefault();
-  for (const id of ["school", "round", "name", "email"]) store.set(id, $(id).value.trim());
-  location.href = `schools/${$("school").value}/login.html`;
+  store.set("school", picked().id);
+  for (const id of ["round", "name", "email"]) store.set(id, $(id).value.trim());
+  location.href = `schools/${picked().id}/login.html`;
 });
 </script>
 </body>

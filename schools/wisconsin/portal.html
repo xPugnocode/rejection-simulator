@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Student Center (Simulator)</title>
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="shell.js"></script>
+</head>
+<body data-school="wisconsin">
+<main>
+  <div class="session"><span data-fill="name">John Doe</span> <a href="login.html">Sign out</a></div>
+  <!-- The real Student Center is behind the login. This layout is a guess based
+       on what the admissions office says it contains. -->
+  <h1>Student Center</h1>
+  <div class="panels">
+    <div class="panel">
+      <h2>Admissions</h2>
+      <table>
+        <tr><th>Application</th><td>First-Year, <span data-fill="round">Regular Decision</span></td></tr>
+        <tr><th>Term</th><td>Fall <span data-fill="entry"></span></td></tr>
+        <tr><th>Status</th><td>Decision posted <span data-fill="today"></span><br><a href="decision.html">View your admission decision</a></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>To Do List</h2>
+      <p>No To Do's.</p>
+      <h2>Financial Aid</h2>
+      <p><a href="#">View financial aid</a></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Libre Franklin stands in for ITC Franklin Gothic. */
+body { color: #666; font: 16px/19px Arial, sans-serif; }
+a { color: #00f; text-decoration: none; }
+h1 { margin: 0 0 10px; color: #232d4b; font: 700 22.5px/29px "Libre Franklin", sans-serif; }
+.site-header, main, .site-footer { max-width: 1000px; margin: 0 auto; }
+.site-header { height: 111px; padding: 6px 55px 0 76px; background: #232d4b; }
+.site-header img { width: 100%; }
+
+main { min-height: 421px; padding: 15px 25px 60px; }
+.login { --row: 28px; }
+.login input { width: 207px; }
+.letter { line-height: 23px; }
+
+.site-footer { display: grid; grid-template-columns: 180px 1fr 180px; gap: 0 30px; padding: 25px 77px 22px 100px; background: #232d4b; color: #fff; font-size: 14px; line-height: 21px; text-align: center; }
+.site-footer img { width: 180px; }
+.site-footer p { margin: 0; }
+.site-footer span { display: inline-block; margin-top: 13px; }
+.map { color: #fff; text-decoration: underline #e57200; }
+.social { display: flex; justify-content: center; gap: 24px; }
+.social a { color: #fff; }
+.social .icon { width: 28px; height: 28px; }
+.site-footer small { grid-column: 1 / -1; margin-top: 22px; color: #c8cbd2; font-size: 11px; line-height: 13px; }
+@media (max-width: 800px) {
+  .site-header { height: auto; padding: 14px 18px; }
+  main { min-height: 0; padding: 18px 18px 40px; }
+  .site-footer { display: block; padding: 24px 18px; }
+  .site-footer img { margin: 0 auto 16px; }
+  .social { margin: 18px 0; }
+}

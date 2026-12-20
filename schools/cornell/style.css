@@ -1,0 +1,61 @@
+/* Cabin and Source Serif 4 stand in for Freight Sans and Freight Text. */
+body { color: #333; font: 17px/27px Cabin, sans-serif; }
+a { color: #333; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+h1, h2 { color: #000; font-family: "Source Serif 4", Georgia, serif; font-weight: 360; }
+h1 { margin: 0 0 32px; font-size: 67px; line-height: 76px; text-align: center; }
+em { display: block; font: italic 17px/24px Cabin, sans-serif; }
+.office { color: #000; font: 360 22px/24px "Source Serif 4", Georgia, serif; text-decoration: none; }
+
+.site-header { position: relative; display: flex; align-items: flex-start; height: 176px; padding: 34px 32px 0; }
+.seal { width: 100px; height: 100px; }
+.site-header .office { margin: 26px auto 0 32px; color: #333; }
+.site-header nav { display: flex; align-items: center; gap: 24px; margin-top: 10px; font-size: 13.3px; font-weight: 600; line-height: 20px; }
+.site-header nav a { text-decoration: none; }
+.site-header .portal { margin-right: 4px; padding: 4px 8px; background: #b11b1b; color: #fff; }
+.burger { position: absolute; top: 98px; right: 45px; }
+.burger i { display: block; width: 28px; height: 2px; margin-bottom: 8px; background: #000; }
+
+main { max-width: 986px; margin: 0 auto; padding: 35px 0 65px; }
+.login { --row: 53px; }
+.success { --gap: 16px; }
+.login input { height: 45px; border-color: #959595; border-radius: 3px; color: #333; padding: 0 10px; font: 17px Cabin, sans-serif; }
+.login button { height: 37px; padding: 0 10px; background: #b11b1b; color: #fff; font-size: 18px; text-transform: uppercase; }
+
+.resources { padding-bottom: 64px; text-align: center; }
+.resources h2 { margin: 0 0 18px; font-size: 38px; line-height: 50px; padding-top: 4px; }
+.resources h2::after { content: ""; display: block; width: 128px; margin: 0 auto; border-top: 3px solid #b11b1b; }
+.resources a { text-decoration: none; border-bottom: 1px solid #333; }
+.resources div { margin: 14px 0 30px; }
+.resources div a { padding: 0 41px 0 15px; border: 0; }
+.resources div a + a { border-left: 1px solid #ccc; }
+.resources div a::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 4px 40px; border: solid #b11b1b; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.resources p { margin: 0; }
+.site-footer { display: grid; grid-template-columns: 1fr 100px 235px; gap: 0 14px; padding: 112px 32px 64px; background: #f8f8f8; }
+.site-footer .office { font-size: 30px; line-height: 32px; }
+.site-footer em { font-size: 23px; line-height: 32px; }
+.about p { margin: 0 0 32px; }
+.about .office { display: block; max-width: 400px; margin-bottom: 18px; padding-bottom: 28px; border-bottom: 2px solid #b11b1b; }
+.site-footer h3 { margin: 0 0 8px; font-size: 17px; line-height: 18px; }
+.connect a { display: inline-block; margin: 18px 10px 0 5px; }
+.connect .icon { width: 24px; color: #222; }
+.enrollment { text-align: right; }
+.enrollment h3 { margin-bottom: 28px; }
+.enrollment a { display: table; margin: 0 0 8px auto; line-height: 23px; }
+.legal { grid-column: 1 / -1; margin: 64px 0 0 50px; font-size: 13px; }
+.legal a { margin-right: 13px; }
+@media (max-width: 900px) {
+  .site-header { height: auto; padding: 20px 18px; }
+  .site-header nav { display: none; }
+  .seal { width: 64px; height: 64px; }
+  .site-header .office { margin: 8px auto 0 14px; font-size: 16px; }
+  .site-header em { font-size: 14px; }
+  .burger { top: 38px; right: 18px; }
+  h1 { font-size: 44px; line-height: 52px; }
+  main { padding: 20px 18px 40px; }
+  .site-footer { display: block; padding: 40px 18px; overflow-wrap: anywhere; }
+  .enrollment { margin-top: 28px; text-align: left; }
+  .enrollment a { margin-left: 0; }
+  .resources { padding: 0 18px 40px; }
+  .resources div a { display: block; margin: 8px; padding: 0; border: 0 !important; }
+  .legal { margin: 30px 0 0; }
+}

@@ -1,0 +1,30 @@
+/* Duke's MetricWeb doesn't load on its live login page, so it shows Arial. */
+body { color: #212529; font: 16px/21px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+a { color: #0028bb; text-decoration: none; }
+h1 { margin: 0 0 10px; font-size: 40px; font-weight: 500; line-height: 48px; }
+.site-header { display: flex; height: 105px; border-bottom: 3px solid #e3e3e8; font: 700 16px/19px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+.site-header img { width: 296px; height: 38px; margin: 30px 0 0 30px; }
+.site-header nav { display: flex; gap: 30px; margin: 43px 45px 0 auto; }
+.actions { width: 107px; margin-right: 213px; border: solid #e6e9f0; border-width: 0 1px; font-size: 14px; text-align: center; }
+.actions a { display: block; height: 51px; line-height: 50px; }
+.actions a + a { border-top: 1px solid #e6e9f0; }
+
+main { min-height: 417px; padding: 21px 39px 60px 38px; }
+.login { --row: 31px; --action: 26px; }
+.success { --gap: 13px; }
+
+.site-footer { display: flex; align-items: center; min-height: 68px; padding: 0 75px; background: #0028bb; color: #fff; font: 16px/18px Arial, sans-serif; }
+.site-footer a { color: #fff; }
+.site-footer b { margin-right: auto; }
+.site-footer nav { display: flex; gap: 24px; margin-right: 105px; }
+.social { display: flex; gap: 22px; }
+.social .icon { width: 20px; height: 20px; }
+@media (max-width: 1080px) {
+  .site-header { height: 76px; }
+  .site-header img { width: 220px; margin: 20px 0 0 18px; }
+  .site-header nav, .actions { display: none; }
+  main { padding: 20px 18px 40px; min-height: 0; }
+  h1 { font-size: 32px; }
+  .site-footer { display: block; padding: 20px 18px; }
+  .site-footer nav { flex-wrap: wrap; gap: 10px 20px; margin: 16px 0; }
+}

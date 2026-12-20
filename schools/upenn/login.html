@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Login (Simulator)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;family=Archivo+Narrow:wght@700&amp;family=Vesper+Libre:wght@700&amp;display=swap">
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="../../shared/slate.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="../../shared/parts.js"></script>
+<script src="shell.js"></script>
+</head>
+<body data-school="upenn">
+<main>
+  <h1>Login</h1>
+  <p class="success">To log in, please enter your email address and password.</p>
+  <!-- Both fields are locked on purpose so nobody types real credentials here. -->
+  <form class="login" action="portal.html">
+    <div class="row">
+      <label for="email">Email Address</label>
+      <div class="field"><input id="email" type="email" data-fill="email" readonly></div>
+    </div>
+    <div class="row">
+      <label for="password">Password</label>
+      <div class="field"><input id="password" type="password" readonly><a class="forgot" href="#">Forgot Your Password?</a></div>
+    </div>
+    <button type="submit">Login</button>
+  </form>
+  <p class="help">PLEASE NOTE: It can take up to 48 hours from the time you submit your application until the time you receive an email with your login credentials.<br>Supported browsers: Chrome, Firefox, Safari - If you have technical trouble and are using Internet Explorer, please try another browser.</p>
+</main>
+</body>
+</html>

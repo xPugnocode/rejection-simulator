@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #555; font: 14px/20px "Helvetica Neue", Helvetica, Arial, sans-serif; }
+a { color: #b70101; text-decoration: none; }
+p { margin: 0 0 14px; }
+.site-header { height: 51px; padding-left: 43px; border-bottom: 1px solid #600; background: #900 url(assets/crest.png) -28px -18px no-repeat; color: #fff; font-size: 18px; line-height: 50px; }
+
+main { max-width: 1140px; margin: 44px auto; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.panel { padding: 19px; border: 1px solid #ccc; border-radius: 4px; }
+.panel h1, .panel h2 { margin: 0 0 11px; font-size: 17px; line-height: 24px; }
+.panel ul { margin: 0 0 10px; padding-left: 20px; }
+.login { min-height: 255px; border-color: #e3e3e3; background: #f2f2f2; }
+.login .label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.login label { font-weight: 700; }
+.login input { display: block; width: 100%; height: 34px; margin-bottom: 15px; padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #555; font: inherit; }
+.login button { width: 106px; height: 33px; border: 1px solid #9e0101; border-radius: 4px; background: #b70101; color: #fff; font: inherit; cursor: pointer; }
+.help { min-height: 144px; }
+
+.session { margin-bottom: 20px; text-align: right; }
+.session a { margin-left: 10px; }
+main > h1 { margin: 0 0 18px; font-size: 24px; line-height: 30px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 0; border-top: 1px solid #ddd; text-align: left; vertical-align: top; }
+th { width: 40%; }
+.letter { max-width: 760px; font-size: 16px; line-height: 25px; }
+.return { margin-top: 30px; }
+
+.site-footer { margin-bottom: 30px; text-align: center; }
+@media (max-width: 1180px) { main { margin: 24px 18px; } }
+@media (max-width: 700px) {
+  .site-header { font-size: 15px; }
+  .panels { grid-template-columns: 1fr; gap: 20px; }
+}
+@media print { .site-header, .site-footer, .session, .return { display: none; } }
+
+/* The header says "Login" only on the login page. */
+body:not(:has(.login)) .page { display: none; }

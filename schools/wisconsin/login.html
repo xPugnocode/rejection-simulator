@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UW-Madison Login (Simulator)</title>
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="shell.js"></script>
+</head>
+<body data-school="wisconsin">
+<main>
+  <div class="panels">
+    <!-- Both fields are locked on purpose so nobody types real credentials here. -->
+    <form class="panel login" action="portal.html">
+      <h1>Login</h1>
+      <div class="label"><label for="netid">NetID</label><a href="#">Forgot NetID</a></div>
+      <input id="netid" type="text" placeholder="Ex: bbadger" data-fill="netid" readonly>
+      <div class="label"><label for="password">Password</label><a href="#">Forgot password</a></div>
+      <input id="password" type="password" readonly>
+      <button type="submit">Log In</button>
+    </form>
+    <div class="panel help">
+      <h2>Need help?</h2>
+      <ul>
+        <li><a href="#">Activate your NetID</a></li>
+        <li><a href="#">Modify your account</a></li>
+        <li><a href="#">Contact the Help Desk</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

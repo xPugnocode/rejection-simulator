@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OAA - Submitted Applications (Simulator)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="oaap.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="oaap.js"></script>
+</head>
+<body data-school="walla-walla">
+<!-- The frame, colors and menu come from the portal's public code. The table is a
+     guess, and the real college sends its decision by email. -->
+<main class="sheet">
+  <div>
+    <div class="top"><img src="assets/sbctc-white.png" alt="Community and Technical Colleges Washington State Board"><h1>Take your life to the next level!</h1></div>
+    <div class="body">
+      <div class="who"><span>Welcome, <span data-fill="name">John Doe</span></span><a class="button" href="login.html">Logout</a></div>
+      <h2>Submitted Applications</h2>
+      <div class="table"><table>
+        <tr><th>College</th><th>I will be enrolling as a</th><th>Term</th><th>Status</th></tr>
+        <tr><td>Walla Walla Community College</td><td>First Year</td><td>Fall <span data-fill="entry"></span></td><td>Review complete <span data-fill="today"></span><br><a class="decision" href="decision.html">View message from college</a></td></tr>
+      </table></div>
+      <ul class="shortcuts">
+        <li><img src="assets/college.svg" alt=""><a href="#">Explore our Programs</a></li>
+        <li><img src="assets/submitted.svg" alt=""><a href="#">Submitted Applications</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

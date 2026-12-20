@@ -1,0 +1,38 @@
+/* Spectral and Libre Franklin stand in for Anziano and Benton Sans. */
+body { background: #fcfcfc; color: #202020; font: 300 17.5px/29.7px "Libre Franklin", sans-serif; }
+a { color: #202020; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1 { margin: 0 0 24px; font: 400 59px/64px Spectral, serif; }
+.site-header { display: flex; align-items: center; justify-content: space-between; height: 104px; padding: 0 104px 0 93px; }
+.site-header img { width: 180px; height: 44px; }
+.site-header nav { display: flex; gap: 20px; font: 22.5px/36px Spectral, serif; }
+.site-header nav a { text-decoration: none; }
+
+main { max-width: 870px; min-height: 553px; margin: 0 auto; padding: 75px 0 60px; }
+.login { --row: 58px; }
+.login label { font-size: 14px; font-weight: 600; }
+.login input { height: 50px; border: 0; background: #f7f6f5; font: 300 16px "Libre Franklin", sans-serif; }
+.login button { width: 71px; height: 44px; padding: 0; background: #202020; color: #fcfcfc; font: 300 15.5px "Libre Franklin", sans-serif; }
+
+.site-footer { padding: 0 100px; background: #202020; color: #f7f6f5; font-size: 13.5px; line-height: 20px; }
+.site-footer a { color: #f7f6f5; }
+.site-footer p { margin: 0; }
+.upper { display: grid; grid-template-columns: 294px 471px 1fr; align-items: center; height: 98px; border-bottom: 1px solid #323232; }
+.upper p { max-width: 215px; }
+.upper nav { display: flex; justify-content: center; align-items: center; gap: 15px; height: 98px; border: solid #323232; border-width: 0 1px; }
+.upper nav a { text-decoration: none; }
+.social { display: flex; align-items: center; justify-content: flex-end; gap: 15px; }
+.social b { margin-left: -10px; font: 700 23px/23px "Barlow Condensed", sans-serif; }
+.lower { display: grid; grid-template-columns: 165px 1fr; gap: 32px; align-items: center; min-height: 97px; font-size: 12px; }
+.lower img { width: 165px; }
+@media (max-width: 1000px) {
+  .site-header { height: 80px; padding: 0 18px; }
+  .site-header nav { display: none; }
+  main { min-height: 0; padding: 36px 18px 50px; }
+  h1 { font-size: 40px; line-height: 48px; }
+  .site-footer { padding: 24px 18px; }
+  .upper { display: block; height: auto; padding-bottom: 20px; }
+  .upper nav { justify-content: flex-start; height: auto; margin: 16px 0; border: 0; }
+  .social { justify-content: flex-start; }
+  .lower { display: block; padding-top: 20px; }
+  .lower p { margin-top: 14px; }
+}
