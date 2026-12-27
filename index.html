@@ -22,43 +22,46 @@
 <link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="shared/touch-icon.png">
 <link rel="stylesheet" href="shared/tom-select/tom-select.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&amp;family=Libre+Franklin:wght@400;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="shared/home.css">
 <script src="shared/tom-select/tom-select.complete.min.js"></script>
 <script src="shared/schools.js"></script>
 <script src="shared/sim.js"></script>
 <script data-goatcounter="https://xpugno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="home">
 <header>
   <h1>Rejection Simulator</h1>
-  <div class="envelope" aria-hidden="true">
-    <p class="from">Office of Admissions</p>
-    <p class="from" id="from"></p>
-    <div class="to"><p id="to"></p><p id="to-email"></p></div>
-    <p class="sort" id="sort"></p>
-    <svg viewBox="0 0 200 84" fill="none">
-      <path d="M137 2h60v80h-60z" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
-      <path d="M149 30l36 36M185 30l-36 36" transform="translate(0 -6)" stroke="#d0021b" stroke-width="12"/>
+  <p>Log in to a fake admissions portal, check your status and open your decision letter. You will not get in.</p>
+</header>
+<!-- The form is a thin envelope: the school is the sender, whoever fills it in is the addressee. -->
+<form id="setup" class="envelope">
+  <div class="from"><label for="school">School</label><select id="school"></select></div>
+  <div class="postage" aria-hidden="true">
+    <svg class="postmark" viewBox="0 0 212 84" fill="none">
       <g stroke="#555" stroke-width="1.5">
-        <circle cx="42" cy="42" r="38"/>
-        <path d="M82 24q9-7 18 0t18 0 18 0 18 0M84 36q9-7 18 0t18 0 18 0 18 0M84 48q9-7 18 0t18 0 18 0 18 0M82 60q9-7 18 0t18 0 18 0 18 0"/>
+        <circle cx="42" cy="42" r="40"/>
+        <path d="M86 24q10-7 20 0t20 0 20 0 20 0 20 0 20 0M88 36q10-7 20 0t20 0 20 0 20 0 20 0 20 0M88 48q10-7 20 0t20 0 20 0 20 0 20 0 20 0M86 60q10-7 20 0t20 0 20 0 20 0 20 0 20 0"/>
       </g>
-      <g fill="#555" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
-        <text x="42" y="30">REJECTION</text><text x="42" y="46" id="postmark"></text><text x="42" y="62">SIMULATOR</text>
+      <g fill="#555" font-size="11" font-weight="600" text-anchor="middle">
+        <text x="42" y="29">Rejection</text><text x="42" y="46" id="postmark"></text><text x="42" y="63">Simulator</text>
       </g>
     </svg>
+    <div class="stamp">
+      <img id="logo" alt=""><b>Never</b>
+      <svg viewBox="0 0 32 32"><path d="M6.3 6.3l19.4 19.4M25.7 6.3 6.3 25.7" stroke="#fff" stroke-width="6"/><path d="M7 7l18 18M25 7 7 25" stroke="#d0021b" stroke-width="4"/></svg>
+    </div>
   </div>
-</header>
-<form id="setup">
-  <div><label for="school">School</label><select id="school"></select></div>
-  <div><label for="round">Round</label><select id="round"></select></div>
-  <div><label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off"></div>
-  <div><label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off"></div>
+  <div class="address">
+    <div><label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off" placeholder="John Doe"></div>
+    <div><label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off" placeholder="johndoe@example.com"></div>
+  </div>
+  <div class="round"><label for="round">Round</label><select id="round"></select></div>
   <button type="submit">Log in</button>
 </form>
+<aside class="ad" data-ad="banner"></aside>
 <footer>
-  <p>Rejection Simulator lets you practice getting rejected from college. Log in to a fake admissions portal, check your status and open your decision letter. You will not get in.</p>
-  <p>You can get rejected from Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale.</p>
+  <p>You can get rejected from Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale. <a href="request.html">Request another school</a></p>
   <p>This is a simulation and isn't affiliated with any of these schools. Your name and email stay in your browser tab. <a href="about.html">About this site</a></p>
 </footer>
 <script>
@@ -69,8 +72,8 @@ const picked = () => schools.find((s) => s.id === $("school").value);
 const last = store.get("school", "");
 
 // The school menu is Tom Select: https://tom-select.js.org
-const row = ({ id, name }, escape) => `<div class="school"><img src="shared/logos/${id}.png" alt="">${escape(name)}</div>`;
-new TomSelect("#school", {
+const row = ({ id, name }, escape) => `<div class="school"><img src="shared/logos/${id}.png" alt=""><span>${escape(name)}</span></div>`;
+const menu = new TomSelect("#school", {
   options: schools,
   items: [schools.some((s) => s.id === last) ? last : schools[0].id],
   valueField: "id",
@@ -78,15 +81,19 @@ new TomSelect("#school", {
   searchField: ["name", "fullName"],
   placeholder: "Search",
   plugins: ["dropdown_input"],
-  render: { option: row, item: row, no_results: () => `<div class="no-results">No school found</div>` },
+  render: { option: row, item: row, no_results: () => `<div class="no-results">No school found. <a href="request.html">Request it</a></div>` },
   onDelete: () => false, // a school is always picked
+});
+// Take what was searched for along to the request page.
+menu.dropdown.addEventListener("click", (e) => {
+  if (e.target.closest(".no-results a")) store.set("request", menu.control_input.value.trim());
 });
 
 function showSchool() {
-  const { rounds, colors: [background, lettering] } = picked();
+  const { id, rounds, colors: [background, lettering] } = picked();
   $("round").replaceChildren(...Object.entries(rounds).map(([key, label]) => new Option(label, key)));
-  document.documentElement.style.setProperty("--school", background);
-  document.documentElement.style.setProperty("--lettering", lettering);
+  $("logo").src = `shared/logos/${id}.png`;
+  for (const [key, color] of Object.entries({ "--school": background, "--lettering": lettering })) document.documentElement.style.setProperty(key, color);
 }
 showSchool();
 if (store.get("round", "") in picked().rounds) $("round").value = store.get("round", "");
@@ -95,16 +102,7 @@ $("email").value = store.get("email", "");
 
 $("school").addEventListener("change", showSchool);
 
-// Address the envelope. The stand-ins are the same ones sim.js uses for empty fields.
-function address() {
-  $("from").textContent = picked().fullName.replace(/^the /, "");
-  $("to").textContent = $("name").value.trim() || "John Doe";
-  $("to-email").textContent = $("email").value.trim() || "johndoe@example.com";
-  $("sort").textContent = picked().rounds[$("round").value];
-}
-$("postmark").textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
-address();
-for (const type of ["input", "change"]) $("setup").addEventListener(type, address);
+$("postmark").textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 $("setup").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -115,5 +113,6 @@ $("setup").addEventListener("submit", (e) => {
   location.href = `schools/${picked().id}/login.html`;
 });
 </script>
+<script src="shared/ads.js"></script>
 </body>
 </html>

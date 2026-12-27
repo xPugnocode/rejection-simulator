@@ -7,17 +7,21 @@
 <title>Rejected (Simulator)</title>
 <link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="shared/touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="shared/home.css">
 <script src="shared/schools.js"></script>
 <script src="shared/sim.js"></script>
 <script data-goatcounter="https://xpugno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<h1 id="title">Rejected</h1>
-<p class="tally" id="tally"></p>
+<header>
+  <a class="home-link" href="index.html">Rejection Simulator</a>
+  <h1 id="title">Rejected</h1>
+  <p id="tally"></p>
+</header>
 <ul class="wall" id="wall"></ul>
 <div class="choices">
-  <a class="button" href="index.html">Get rejected again</a>
+  <a class="button" id="again" href="index.html">Get rejected again</a>
   <button class="plain" id="share" type="button">Share your rejection</button>
 </div>
 
@@ -27,6 +31,7 @@
   <a href="https://example.com" rel="sponsored noopener"><b>Sponsor's name</b> One line about them.</a>
 </aside>
 -->
+<aside class="ad" data-ad="box"></aside>
 
 <footer>
   <p>This is a simulation, so none of these decisions are real. <a href="about.html">About this site</a></p>
@@ -42,19 +47,19 @@ if (latest) {
   document.documentElement.style.setProperty("--lettering", latest.colors[1]);
 }
 
+if (!latest) $("again").textContent = "Get rejected";
 const left = schools.length - done.length;
 $("tally").textContent = !latest ? "Nobody has rejected you yet. Pick a school."
   : left ? `That's ${done.length} of ${schools.length} schools. Pick another one.`
   : `That's all ${schools.length} schools. There is nobody left to reject you.`;
 
-for (const { id, name } of schools) {
+for (const { id, name, colors: [background, lettering] } of schools) {
   const link = document.createElement("a");
   link.href = `schools/${id}/login.html`;
-  link.innerHTML = `<span class="logo"><img src="shared/logos/${id}.png" alt=""></span>`;
+  link.innerHTML = `<span class="stamp" style="--color: ${background}; --on-color: ${lettering}"><img src="shared/logos/${id}.png" alt=""></span>`;
   link.append(name);
   if (done.some((s) => s.id === id)) {
-    link.className = "no";
-    link.querySelector(".logo").insertAdjacentHTML("beforeend", `<svg viewBox="0 0 32 32" role="img" aria-label="Rejected"><path d="M4 4l24 24M28 4 4 28" stroke="#d0021b" stroke-width="7"/></svg>`);
+    link.querySelector(".stamp").insertAdjacentHTML("beforeend", `<svg viewBox="0 0 32 32" role="img" aria-label="Rejected"><path d="M6.3 6.3l19.4 19.4M25.7 6.3 6.3 25.7" stroke="#fff" stroke-width="6"/><path d="M7 7l18 18M25 7 7 25" stroke="#d0021b" stroke-width="4"/></svg>`);
   }
   link.addEventListener("click", () => {
     store.set("school", id);
@@ -81,5 +86,6 @@ $("share").addEventListener("click", async () => {
   } catch { prompt("Copy this:", `${text} ${url}`); }
 });
 </script>
+<script src="shared/ads.js"></script>
 </body>
 </html>

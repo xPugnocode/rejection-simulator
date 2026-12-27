@@ -8,7 +8,7 @@ Get rejected from your dream school early so the real thing hurts less. Pick a s
 
 ## Schools
 
-Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale. More will come by request.
+Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale. You can [request another one](https://rejection.is-cool.dev/request.html).
 
 ## Run it
 
@@ -20,7 +20,7 @@ The logins are modeled on each school's public login page. The portals need an a
 
 Most of the letters are real, word for word, with some application numbers updated. Wisconsin's is pieced together from parts of several, in new wording, and Walla Walla's is made up. A comment in each `decision.html` says where the letter came from.
 
-The login fields are locked and fill themselves in. Your name and email stay in your browser tab. The home page, the About page and the page after the letter count visits, and which school and round get picked, with [GoatCounter](https://www.goatcounter.com).
+The login fields are locked and fill themselves in. Your name and email stay in your browser tab. The home page, the About page and the page after the letter count visits, and which school and round get picked, with [GoatCounter](https://www.goatcounter.com). School requests go to Netlify along with your IP address, and reCAPTCHA keeps out spam.
 
 ## Adding a school
 

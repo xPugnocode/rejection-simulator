@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request a School for Rejection Simulator</title>
+<link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="shared/touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="shared/home.css">
+<script src="shared/schools.js"></script>
+<script src="shared/sim.js"></script>
+</head>
+<body>
+<header>
+  <a class="home-link" href="index.html">Rejection Simulator</a>
+  <h1>Request a school</h1>
+</header>
+
+<!-- Netlify Forms collects the requests: https://docs.netlify.com/manage/forms/setup/
+     When the site is deployed, Netlify finds this form, adds a hidden "form-name" field
+     and fills in the reCAPTCHA. It checks the reCAPTCHA and the bot-field on its own
+     servers, so posting straight to the form doesn't get around them. -->
+<form name="school-request" method="POST" action="/request-sent.html" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" hidden>
+  <label for="wanted">School</label><input id="wanted" name="school" type="text" maxlength="80" pattern=".*\S.*" title="Enter a school" autocomplete="off" required>
+  <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="captcha" data-netlify-recaptcha="true"></div>
+  <p class="note" id="note" role="alert"></p>
+  <button type="submit">Send request</button>
+  <footer>
+    <p>Only the school's name is asked for, but your IP address is stored with it.</p>
+  </footer>
+</form>
+
+<p id="by-email">To request a school, email <a href="mailto:cheese.stick.ca@gmail.com">cheese.stick.ca@gmail.com</a> or <a href="https://github.com/xPugnocode/rejection-simulator/issues">open an issue on GitHub</a>.</p>
+
+<script>
+const form = document.querySelector("form");
+const wanted = document.getElementById("wanted");
+
+// Without Netlify's hidden field nothing would receive the request (the page was opened
+// from disk, or form detection is off), so the email address stays up instead.
+if (form.elements["form-name"]) {
+  form.hidden = false;
+  document.getElementById("by-email").hidden = true;
+}
+
+// What was typed into the home page's school menu.
+wanted.value = store.get("request", "");
+store.set("request", "");
+
+// A few requests a day from one browser. This only slows people down, since it can be
+// cleared. The reCAPTCHA is what stops scripts.
+const limit = 5;
+const today = new Date().toDateString();
+function sentToday() {
+  try {
+    const [day, count] = JSON.parse(localStorage.getItem("requests"));
+    return day === today ? count : 0;
+  } catch { return 0; }
+}
+
+function problem() {
+  const name = wanted.value.toLowerCase();
+  const have = schools.find((s) => [s.name, s.fullName.replace(/^the /, "")].some((n) => n.toLowerCase() === name));
+  if (have) return `${have.name} is already here. Pick it on the home page.`;
+  if (sentToday() >= limit) return `That's ${limit} requests today. Try again tomorrow.`;
+  // Netlify turns down a request without this, and what was typed would be lost.
+  if (!form.elements["g-recaptcha-response"]?.value) return "Tick \"I'm not a robot\" first. If you can't see it, an ad blocker may be hiding it.";
+  return "";
+}
+
+form.addEventListener("submit", (e) => {
+  wanted.value = wanted.value.trim();
+  const message = problem();
+  document.getElementById("note").textContent = message;
+  if (message) return e.preventDefault();
+  try { localStorage.setItem("requests", JSON.stringify([today, sentToday() + 1])); } catch { /* not counted */ }
+});
+</script>
+</body>
+</html>
