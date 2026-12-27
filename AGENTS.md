@@ -5,7 +5,7 @@ Static HTML, CSS and vanilla JS. No build step, no tests. The one library is Tom
 ## Rules
 
 - Login fields stay `readonly`. Never collect, store or send real credentials.
-- Every school page keeps the "Simulation only" notice, and "(Simulator)" in its title. Every page keeps `noindex`.
+- Every school page keeps the "Simulation only" notice, and "(Simulator)" in its title. Every school page keeps `noindex`; only the home page is open to search engines.
 - Letters follow the structure of a real one but don't copy its sentences. Sign them from the admissions office, never a real person.
 - Don't state admission statistics or policies you haven't checked.
 - Don't deploy the site or turn on GitHub Pages unless the owner asks. Copies of login pages can get flagged as phishing.
@@ -21,6 +21,10 @@ shared/sim.css       the simulation notice
 shared/slate.css     login form, status box and letter styles for schools on Technolutions Slate
 shared/parts.js      links and social icons for headers and footers
 shared/home.css      home page styles, including the school menu
+shared/touch-icon.png  the same icon for phone home screens, 180px
+shared/share.png     link preview image, 1200x630
+robots.txt           allows crawling, points to the sitemap
+sitemap.xml          lists the home page only
 shared/logos/        <id>.png, a square icon for each school
 shared/tom-select/   the searchable menu (v2.7.0)
 schools/<id>/        one folder per school
@@ -61,6 +65,8 @@ What you enter on the home page is kept in `sessionStorage`. Empty fields get de
 
 ## Conventions
 
+- Don't block `schools/` in `robots.txt`. Crawlers have to load those pages to see their `noindex`.
+- The site's address is written out in the `<head>` of `index.html`, `robots.txt`, `sitemap.xml` and `README.md`. Change all four if it moves.
 - Everything must work when `index.html` is opened from disk as well as over HTTP. Use relative paths and no `fetch`. Keep SVG icons inline, since `<use>` with an external file fails on `file://`.
 - Don't add commercial fonts. Use the closest free Google Font.
 - Tell the owner which parts match a live page and which are guesses.

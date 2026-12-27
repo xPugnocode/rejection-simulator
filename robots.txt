@@ -1,0 +1,6 @@
+# School pages are kept out of search by their own noindex tags.
+# Don't disallow them here, or crawlers won't see those tags.
+User-agent: *
+Disallow:
+
+Sitemap: https://rejection.is-cool.dev/sitemap.xml
