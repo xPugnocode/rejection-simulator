@@ -60,12 +60,17 @@
   <button type="submit">Log in</button>
 </form>
 <aside class="ad" data-ad="banner"></aside>
+<div class="below">
+<section>
 <h2>What is a college rejection simulator?</h2>
 <p>It's a way to practice getting bad news before decisions come out. You pick a school and a round, go through a copy of its applicant portal and open a rejection letter with your name on it. Most of the letters are the schools' real ones, word for word.</p>
+</section>
 <footer>
   <p>You can get rejected from Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale. <a href="request.html">Request another school</a></p>
   <p>This is a simulation and isn't affiliated with any of these schools. Your name and email stay in your browser tab. <a href="about.html">About this site</a></p>
 </footer>
+<aside class="ad" data-ad="box"></aside>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 const picked = () => schools.find((s) => s.id === $("school").value);

@@ -50,6 +50,11 @@ button:focus-visible, .button:focus-visible { outline-color: var(--ink); }
 .round { grid-area: 3 / 1; }
 .envelope button { grid-area: 3 / 3; align-self: end; justify-self: end; min-width: 200px; }
 .home footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; }
+/* The intro and the footer, with an ad to their right if there is one */
+.below { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 32px 40px; margin-top: 40px; }
+.below > * { grid-column: 1; }
+.below h2, .below footer { margin-top: 0; }
+.below .ad { grid-area: 1 / 2 / 3 / 3; margin: 0; }
 
 /* Page after the letter: a sheet of stamps */
 .wall { display: grid; grid-template-columns: repeat(8, 1fr); gap: 28px 12px; margin: 0 0 40px; padding: 0; list-style: none; }
@@ -61,7 +66,8 @@ button:focus-visible, .button:focus-visible { outline-color: var(--ink); }
 .sponsor small { display: block; font-size: 13px; }
 
 /* Ads, filled in by ads.js */
-.ad { margin-top: 40px; }
+.ad { margin: 40px 0; }
+.ad[data-ad="side"], .ad[data-ad="short"] { float: right; margin: 0 0 24px 16px; }
 .ad small { display: block; margin-bottom: 4px; font-size: 13px; }
 .ad iframe { display: block; border: 0; }
 
@@ -91,6 +97,8 @@ form[name="school-request"] { max-width: 480px; }
 @media (max-width: 860px) {
   .envelope { grid-template-columns: 240px minmax(0, 1fr) 200px; }
   .address { width: auto; justify-self: stretch; margin-left: 28px; }
+  .below { display: block; }
+  .below footer, .below .ad { margin-top: 32px; }
   .wall { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); column-gap: 4px; }
   .wall a { font-size: 12px; }
 }
