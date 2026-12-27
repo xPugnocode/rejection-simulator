@@ -31,6 +31,7 @@
 </form>
 
 <p id="by-email">To request a school, email <a href="mailto:cheese.stick.ca@gmail.com">cheese.stick.ca@gmail.com</a> or <a href="https://github.com/xPugnocode/rejection-simulator/issues">open an issue on GitHub</a>.</p>
+<aside class="ad" data-ad="banner"></aside>
 
 <script>
 const form = document.querySelector("form");
@@ -76,5 +77,6 @@ form.addEventListener("submit", (e) => {
   try { localStorage.setItem("requests", JSON.stringify([today, sentToday() + 1])); } catch { /* not counted */ }
 });
 </script>
+<script src="shared/ads.js"></script>
 </body>
 </html>

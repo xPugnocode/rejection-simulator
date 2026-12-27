@@ -9,7 +9,7 @@ Static HTML, CSS and vanilla JS. No build step, no tests. The one library is Tom
 - Letters should be the school's real letter, word for word, with its real signature. The one exception is numbers, such as how many people applied: update those to about the newest the school has published, and give the source and the old number in the comment above the letter.
 - GoatCounter runs on `index.html`, `about.html` and `rejected.html` only. Never add it to school pages, and never send it a name or email.
 - The request page asks for a school's name and nothing else. Keep the reCAPTCHA and the hidden `bot-field` on it: Netlify checks both on its servers, and everything else on the page can be skipped by a script.
-- Ads (`shared/ads.js`) go on `index.html`, `about.html` and `rejected.html` only, never on school pages. Banners only: no popunders, push, social bar or smartlinks. Their frame has no sandbox, because the banners come out blank in one, so don't claim that ads can't read what people enter. If you change what ads run, update the privacy section of `about.html` and `README.md`.
+- Ads (`shared/ads.js`) go on the pages outside `schools/` only, never on school pages. At most 2 per page, never next to a button: `ads.js` picks which of the marked spots to use from the length of the page. Banners only: no popunders, push, social bar or smartlinks. Their frame has no sandbox, because the banners come out blank in one, so don't claim that ads can't read what people enter. If you change what ads run, update the privacy section of `about.html` and `README.md`.
 - Don't state admission statistics or policies you haven't checked.
 - Don't deploy the site or turn on GitHub Pages unless the owner asks. Copies of login pages can get flagged as phishing.
 

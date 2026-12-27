@@ -1,5 +1,9 @@
-// Adsterra banners, for index.html, about.html and rejected.html only. Never on school pages.
-// Put <aside class="ad" data-ad="banner"> or data-ad="box" where one should go.
+// Adsterra banners, for the pages outside schools/. Never on school pages.
+// Put <aside class="ad" data-ad="banner"> or data-ad="box" everywhere one could go, away from buttons.
+// The first is always used. Later ones are only used if the page is long enough to keep them apart.
+const maxAds = 2;
+const minGap = 500; // pixels between two ads
+
 const units = {
   wide: { key: "5ee7019a217d6e8a0c1765af2a8a3a4e", width: 728, height: 90 },
   small: { key: "8bd60038691425b827a66b0bad06d21d", width: 320, height: 50 },
@@ -35,7 +39,12 @@ function showAd(slot) {
 }
 
 // Only on the real site, so copies and local testing don't run up views. Add #ads to the address to test.
+const live = location.hostname === "rejection.is-cool.dev" || location.hash === "#ads";
+const shown = [];
 for (const slot of document.querySelectorAll(".ad")) {
-  if (location.hostname === "rejection.is-cool.dev" || location.hash === "#ads") showAd(slot);
-  else slot.remove();
+  const last = shown.at(-1);
+  const fits = !last || slot.getBoundingClientRect().top - last.getBoundingClientRect().bottom >= minGap;
+  if (!live || !fits || shown.length === maxAds) { slot.remove(); continue; }
+  showAd(slot);
+  if (slot.isConnected) shown.push(slot); // showAd removes a slot that is too narrow
 }
