@@ -11,10 +11,9 @@ function showAd(slot) {
   if (slot.clientWidth < unit.width) return slot.remove();
   const { key, width, height } = unit;
 
-  // The sandbox keeps ads from redirecting the page or reading what is entered on it.
-  // Don't add allow-same-origin or allow-top-navigation: they would undo that.
+  // No sandbox: Adsterra's banners come out blank in one without allow-same-origin, and adding that
+  // makes the sandbox useless. So an ad could redirect the page or read what is entered on it.
   const frame = document.createElement("iframe");
-  frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
   Object.assign(frame, { title: "Advertisement", width, height });
   // The script tags are Adsterra's own code for the banner.
   frame.srcdoc = `<!DOCTYPE html><style>body { margin: 0; overflow: hidden; }</style><body>
