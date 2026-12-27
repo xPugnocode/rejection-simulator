@@ -26,14 +26,34 @@
 <script src="shared/tom-select/tom-select.complete.min.js"></script>
 <script src="shared/schools.js"></script>
 <script src="shared/sim.js"></script>
+<script data-goatcounter="https://xpugno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<h1>Rejection Simulator</h1>
+<header>
+  <h1>Rejection Simulator</h1>
+  <div class="envelope" aria-hidden="true">
+    <p class="from">Office of Admissions</p>
+    <p class="from" id="from"></p>
+    <div class="to"><p id="to"></p><p id="to-email"></p></div>
+    <p class="sort" id="sort"></p>
+    <svg viewBox="0 0 200 84" fill="none">
+      <path d="M137 2h60v80h-60z" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M149 30l36 36M185 30l-36 36" transform="translate(0 -6)" stroke="#d0021b" stroke-width="12"/>
+      <g stroke="#555" stroke-width="1.5">
+        <circle cx="42" cy="42" r="38"/>
+        <path d="M82 24q9-7 18 0t18 0 18 0 18 0M84 36q9-7 18 0t18 0 18 0 18 0M84 48q9-7 18 0t18 0 18 0 18 0M82 60q9-7 18 0t18 0 18 0 18 0"/>
+      </g>
+      <g fill="#555" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+        <text x="42" y="30">REJECTION</text><text x="42" y="46" id="postmark"></text><text x="42" y="62">SIMULATOR</text>
+      </g>
+    </svg>
+  </div>
+</header>
 <form id="setup">
-  <label for="school">School</label><select id="school"></select>
-  <label for="round">Round</label><select id="round"></select>
-  <label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off">
-  <label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off">
+  <div><label for="school">School</label><select id="school"></select></div>
+  <div><label for="round">Round</label><select id="round"></select></div>
+  <div><label for="name">Name</label><input id="name" type="text" maxlength="60" autocomplete="off"></div>
+  <div><label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off"></div>
   <button type="submit">Log in</button>
 </form>
 <footer>
@@ -65,8 +85,8 @@ new TomSelect("#school", {
 function showSchool() {
   const { rounds, colors: [background, lettering] } = picked();
   $("round").replaceChildren(...Object.entries(rounds).map(([key, label]) => new Option(label, key)));
-  $("setup").style.setProperty("--school", background);
-  $("setup").style.setProperty("--lettering", lettering);
+  document.documentElement.style.setProperty("--school", background);
+  document.documentElement.style.setProperty("--lettering", lettering);
 }
 showSchool();
 if (store.get("round", "") in picked().rounds) $("round").value = store.get("round", "");
@@ -74,10 +94,24 @@ $("name").value = store.get("name", "");
 $("email").value = store.get("email", "");
 
 $("school").addEventListener("change", showSchool);
+
+// Address the envelope. The stand-ins are the same ones sim.js uses for empty fields.
+function address() {
+  $("from").textContent = picked().fullName.replace(/^the /, "");
+  $("to").textContent = $("name").value.trim() || "John Doe";
+  $("to-email").textContent = $("email").value.trim() || "johndoe@example.com";
+  $("sort").textContent = picked().rounds[$("round").value];
+}
+$("postmark").textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+address();
+for (const type of ["input", "change"]) $("setup").addEventListener(type, address);
+
 $("setup").addEventListener("submit", (e) => {
   e.preventDefault();
   store.set("school", picked().id);
   for (const id of ["round", "name", "email"]) store.set(id, $(id).value.trim());
+  count(`school-${picked().id}`, picked().name);
+  count(`round-${$("round").value}`, picked().rounds[$("round").value]);
   location.href = `schools/${picked().id}/login.html`;
 });
 </script>

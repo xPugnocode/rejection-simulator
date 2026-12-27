@@ -7,6 +7,7 @@ Static HTML, CSS and vanilla JS. No build step, no tests. The one library is Tom
 - Login fields stay `readonly`. Never collect, store or send real credentials.
 - Every school page keeps the "Simulation only" notice, and "(Simulator)" in its title. Every school page keeps `noindex`; only the home and About pages are open to search engines.
 - Letters should be the school's real letter, word for word, with its real signature. The one exception is numbers, such as how many people applied: update those to about the newest the school has published, and give the source and the old number in the comment above the letter.
+- GoatCounter runs on `index.html`, `about.html` and `rejected.html` only. Never add it to school pages, and never send it a name or email. If you change what it counts, update the privacy section of `about.html`.
 - Don't state admission statistics or policies you haven't checked.
 - Don't deploy the site or turn on GitHub Pages unless the owner asks. Copies of login pages can get flagged as phishing.
 
@@ -14,13 +15,14 @@ Static HTML, CSS and vanilla JS. No build step, no tests. The one library is Tom
 
 ```
 index.html           home page: school, round, name, email
+rejected.html        where the "Return to" link under each letter goes: who has rejected you so far, retry, share, and a sponsor slot that is commented out
 about.html           what the site is, how real each letter is, privacy, contact
-shared/schools.js    list of schools, used by the home page and sim.js
+shared/schools.js    list of schools, used by the home page, rejected.html and sim.js
 shared/sim.js        logic for every school page
 shared/sim.css       the simulation notice
 shared/slate.css     login form, status box, checklist and letter styles for schools on Technolutions Slate
 shared/parts.js      links and social icons for headers and footers
-shared/home.css      home and About page styles, including the school menu
+shared/home.css      styles for the pages outside schools/, including the school menu
 shared/favicon.svg   home page icon
 shared/touch-icon.png  the same icon for phone home screens, 180px
 shared/share.png     link preview image, 1200x630

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rejected (Simulator)</title>
+<link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="shared/touch-icon.png">
+<link rel="stylesheet" href="shared/home.css">
+<script src="shared/schools.js"></script>
+<script src="shared/sim.js"></script>
+<script data-goatcounter="https://xpugno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<h1 id="title">Rejected</h1>
+<p class="tally" id="tally"></p>
+<ul class="wall" id="wall"></ul>
+<div class="choices">
+  <a class="button" href="index.html">Get rejected again</a>
+  <button class="plain" id="share" type="button">Share your rejection</button>
+</div>
+
+<!-- Sponsor slot. Uncomment and fill in once there is one, and say so on the About page.
+<aside class="sponsor">
+  <small>Sponsored</small>
+  <a href="https://example.com" rel="sponsored noopener"><b>Sponsor's name</b> One line about them.</a>
+</aside>
+-->
+
+<footer>
+  <p>This is a simulation, so none of these decisions are real. <a href="about.html">About this site</a></p>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const done = schools.filter((s) => rejections().includes(s.id));
+const latest = schools.find((s) => s.id === rejections().at(-1));
+
+if (latest) {
+  $("title").textContent = `Rejected by ${latest.name}`;
+  document.documentElement.style.setProperty("--school", latest.colors[0]);
+  document.documentElement.style.setProperty("--lettering", latest.colors[1]);
+}
+
+const left = schools.length - done.length;
+$("tally").textContent = !latest ? "Nobody has rejected you yet. Pick a school."
+  : left ? `That's ${done.length} of ${schools.length} schools. Pick another one.`
+  : `That's all ${schools.length} schools. There is nobody left to reject you.`;
+
+for (const { id, name } of schools) {
+  const link = document.createElement("a");
+  link.href = `schools/${id}/login.html`;
+  link.innerHTML = `<span class="logo"><img src="shared/logos/${id}.png" alt=""></span>`;
+  link.append(name);
+  if (done.some((s) => s.id === id)) {
+    link.className = "no";
+    link.querySelector(".logo").insertAdjacentHTML("beforeend", `<svg viewBox="0 0 32 32" role="img" aria-label="Rejected"><path d="M4 4l24 24M28 4 4 28" stroke="#d0021b" stroke-width="7"/></svg>`);
+  }
+  link.addEventListener("click", () => {
+    store.set("school", id);
+    count(`school-${id}`, name);
+  });
+  const item = document.createElement("li");
+  item.append(link);
+  $("wall").append(item);
+}
+
+// Only school names are shared, never the name or email.
+$("share").addEventListener("click", async () => {
+  const names = new Intl.ListFormat("en").format(done.map((s) => s.name));
+  const text = latest ? `I got rejected from ${names} on Rejection Simulator.` : "Get rejected from college on Rejection Simulator.";
+  const url = "https://rejection.is-cool.dev/?ref=share";
+  count("share", "Share button");
+  if (navigator.share) {
+    try { return await navigator.share({ text, url }); }
+    catch (error) { if (error.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    $("share").textContent = "Copied. Paste it anywhere";
+  } catch { prompt("Copy this:", `${text} ${url}`); }
+});
+</script>
+</body>
+</html>

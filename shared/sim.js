@@ -13,6 +13,16 @@ const store = {
 
 const now = new Date();
 
+// Visitor counts: https://www.goatcounter.com. Only totals such as which school was
+// picked, never the name or email. Does nothing on school pages, which don't load it.
+// Blocked or failed counts must not stop the page from working.
+function count(path, title) {
+  try { window.goatcounter?.count?.({ path, title, event: true }); } catch { /* not counted */ }
+}
+
+// The schools whose letters were opened in this tab, the latest one last.
+const rejections = () => store.get("rejections", "").split(" ").filter(Boolean);
+
 function typePassword(field) {
   // Like IvyHub's simulators: 8 dots, one every 100 ms.
   setTimeout(() => {
@@ -68,6 +78,11 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = day.toLocaleDateString("en-US", { year: "numeric", month: "2-digit", day: "2-digit" });
   });
   document.querySelectorAll("[data-round]").forEach((el) => { el.hidden = !el.dataset.round.split(" ").includes(round); });
+
+  // Opening the letter counts as a rejection, shown on rejected.html.
+  if (/\/decision(\.html)?$/.test(location.pathname)) {
+    store.set("rejections", [...rejections().filter((id) => id !== school.id), school.id].join(" "));
+  }
 
   const password = document.querySelector("input[type=password]");
   if (password) typePassword(password);
