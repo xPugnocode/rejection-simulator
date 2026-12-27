@@ -16,23 +16,27 @@
 <body data-school="yale">
 <main>
   <div class="session"><span data-fill="name">John Doe</span> <a href="login.html">Logout</a></div>
-  <!-- Same order and reasoning as Yale's 2020 denial letter, reworded.
-       Edit the paragraphs below to change the letter. -->
+  <!-- Yale's real denial letter, word for word, from the owner's copy. The name,
+       date and class are filled in and the number of applicants is newer (it was thirty-six
+       thousand): https://news.yale.edu/2026/03/26/yale-admits-2328-applicants-class-2030
+       It names no round, so both rounds show it. The layout follows
+       https://ivyhub-simulators.andressevilla.com/yale/rejection.html -->
   <article class="letter">
-    <p class="date"><span data-fill="today"></span><a href="#" onclick="print()">Download PDF</a></p>
+    <p class="date"><strong data-fill="today"></strong><a href="#" onclick="print()">Download PDF</a></p>
 
     <p>Dear <span data-fill="first">John</span>,</p>
 
-    <p>The Admissions Committee has finished reviewing this year’s applications, and I am truly sorry to say that we cannot offer you admission to Yale.</p>
+    <p>The Yale Admissions Committee has completed its evaluation of this year's candidates, and I am genuinely sorry that we are not able to offer you a place in the Class of <span data-fill="class"></span>.</p>
 
-    <p>I know this may be hard news to read. Please understand that it comes from the remarkable breadth of talent among our applicants and is not a ruling on your ability or your promise. Most of the students who applied would have done excellent work here and added a great deal to the life of the campus, and turning so many of them away is the part of this job we like least.</p>
+    <p>I realize that this decision may come as a real disappointment. I hope you will understand that the decision reflects the extraordinary range of talents represented in our applicant pool and not a judgment about your own abilities or potential. Of the more than fifty-four thousand individuals who applied to Yale this year, most are fully capable of doing outstanding work and making a unique contribution to a campus community. It is painful to us that we must turn away so many superbly talented students.</p>
 
-    <p>You may find yourself wondering what your application was missing. Usually there is no such thing for us to name. When this many students have accomplished so much, the result has more to do with how few places we have, and with the hard choices that follow, than with anything about a particular person.</p>
+    <p>You may be tempted to ask what was lacking in your application. In truth, it is usually difficult for us to point to obvious weaknesses when so many applicants have demonstrated real achievement and potential for the future. Our decisions say far more about the small number of spaces available and difficult choices we make than they do about a candidate's personal and academic promise.</p>
 
-    <p>I hope good news from other colleges will soon take the sting out of this one, and that your studies go wonderfully wherever you enroll.</p>
+    <p>I hope that the replies you receive from other colleges this spring will soon erase any disappointment regarding Yale's decision and that you will go on to great success in your educational pursuits.</p>
 
     <p>Sincerely,</p>
-    <p>Office of Undergraduate Admissions<br>Yale University</p>
+    <img class="signature" src="assets/signature.png" alt="Jeremiah Quinlan's signature">
+    <p>Jeremiah Quinlan<br>Dean of Undergraduate Admissions</p>
   </article>
   <p class="return"><a href="portal.html">Return to Application Status</a></p>
 </main>

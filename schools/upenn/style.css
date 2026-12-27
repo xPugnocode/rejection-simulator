@@ -11,6 +11,9 @@ main { max-width: 979px; min-height: 484px; margin: 0 auto; padding: 40px 0 32px
 .login button { width: 200px; height: 46px; margin-left: 282px; border: 2px solid #fff; border-radius: 23px; background: #002d72; color: #fff; font: 700 17px "Archivo Narrow", sans-serif; letter-spacing: .5px; text-transform: uppercase; }
 .help { margin: 51px 0 0; }
 
+.sheet { max-width: 640px; margin: 0 auto; padding-top: 20px; }
+.signature { width: 125px; margin: 0 0 8px; }
+
 .site-footer { display: flex; justify-content: space-between; align-items: center; padding: 24px; background: #001f4e; font-size: 15.5px; line-height: 23px; }
 .site-footer img { width: 200px; height: 66px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }

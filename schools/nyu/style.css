@@ -46,6 +46,7 @@ th { width: 220px; background: #ebebeb; }
 /* ---------- letter ---------- */
 .letter { max-width: 900px; font-family: Montserrat, sans-serif; }
 .letter .date { display: flex; justify-content: space-between; margin-bottom: 26px; }
+.signature { display: block; width: 240px; margin: 0 0 20px; }
 .back { margin-top: 44px; }
 
 /* ---------- footer ---------- */

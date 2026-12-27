@@ -13,6 +13,8 @@ main { max-width: 930px; min-height: 447px; margin: 0 auto; padding: 55px 0 60px
 .login button { width: 94px; height: 33px; margin-left: 8px; border: 1px solid #ccc; border-radius: 3px; background: #900; color: #fff; }
 .update, .letter, .tools, .session, .return { font-size: 14px; line-height: 21px; }
 
+.signature { margin: 0 0 12px; }
+
 .site-footer { padding: 50px 53px 30px; background: #fc0; font: 12px/14px "Source Sans 3", sans-serif; }
 .site-footer a { color: #000; }
 .site-footer img { width: 273px; }

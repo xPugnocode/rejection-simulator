@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rejection Simulator</title>
+<title>Rejection Simulator: Fake College Decision Letters</title>
 <meta name="description" content="Get rejected from your dream school early so the real thing hurts less. Pick a college, log in to a simulated portal and open your decision letter.">
 <link rel="canonical" href="https://rejection.is-cool.dev/">
 <meta property="og:type" content="website">
@@ -19,6 +19,7 @@
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite", "name": "Rejection Simulator", "url": "https://rejection.is-cool.dev/" }
 </script>
+<link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="shared/touch-icon.png">
 <link rel="stylesheet" href="shared/tom-select/tom-select.min.css">
 <link rel="stylesheet" href="shared/home.css">
@@ -35,6 +36,11 @@
   <label for="email">Email</label><input id="email" type="email" maxlength="64" autocomplete="off">
   <button type="submit">Log in</button>
 </form>
+<footer>
+  <p>Rejection Simulator lets you practice getting rejected from college. Log in to a fake admissions portal, check your status and open your decision letter. You will not get in.</p>
+  <p>You can get rejected from Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton, Rice, Stanford, UPenn, USC, UVA, Walla Walla Community College, Wisconsin and Yale.</p>
+  <p>This is a simulation and isn't affiliated with any of these schools. Your name and email stay in your browser tab. <a href="about.html">About this site</a></p>
+</footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const picked = () => schools.find((s) => s.id === $("school").value);

@@ -1,37 +1,68 @@
+/* The Student Center, which runs on PeopleSoft. Measured from the registrar's screenshot:
+   https://registrar.wisc.edu/student-center-navigation/ */
+
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: #555; font: 14px/20px "Helvetica Neue", Helvetica, Arial, sans-serif; }
-a { color: #b70101; text-decoration: none; }
-p { margin: 0 0 14px; }
-.site-header { height: 51px; padding-left: 43px; border-bottom: 1px solid #600; background: #900 url(assets/crest.png) -28px -18px no-repeat; color: #fff; font-size: 18px; line-height: 50px; }
+body { margin: 0; background: #faf8f7; color: #111; font: 15px/20px Arial, Helvetica, sans-serif; }
+a { color: #0a6ebd; text-decoration: none; }
+svg { display: block; }
 
-main { max-width: 1140px; margin: 44px auto; }
-.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-.panel { padding: 19px; border: 1px solid #ccc; border-radius: 4px; }
-.panel h1, .panel h2 { margin: 0 0 11px; font-size: 17px; line-height: 24px; }
-.panel ul { margin: 0 0 10px; padding-left: 20px; }
-.login { min-height: 255px; border-color: #e3e3e3; background: #f2f2f2; }
-.login .label { display: flex; justify-content: space-between; margin-bottom: 5px; }
-.login label { font-weight: 700; }
-.login input { display: block; width: 100%; height: 34px; margin-bottom: 15px; padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #555; font: inherit; }
-.login button { width: 106px; height: 33px; border: 1px solid #9e0101; border-radius: 4px; background: #b70101; color: #fff; font: inherit; cursor: pointer; }
-.help { min-height: 144px; }
+.bar { display: flex; align-items: center; height: 54px; padding: 0 12px 0 7px; background: linear-gradient(#bd0000, #9b0000); color: #fff; }
+.bar a { color: #fff; }
+.bar svg { fill: none; stroke: #fff; stroke-width: 1.6; }
+.crest { height: 44px; margin-right: auto; }
+.back { display: none; align-items: center; gap: 9px; margin-right: auto; padding: 8px 12px 8px 9px; border: 1px solid #d98080; border-radius: 4px; }
+.back svg { width: 9px; }
+.inner .crest { display: none; }
+.inner .back { display: flex; }
+.home svg { width: 21px; }
+.bar details { position: relative; margin-left: 24px; }
+.bar summary { padding: 6px 8px; cursor: pointer; list-style: none; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar summary svg { width: 4px; fill: #fff; stroke: none; }
+.bar details a { position: absolute; top: 40px; right: 0; padding: 12px 18px; border: 1px solid #8a8580; border-radius: 4px; background: #fff; color: #111; white-space: nowrap; }
+.strip { height: 9px; border-bottom: 1px solid #8a8580; background: repeating-linear-gradient(118deg, #dfd3b4 0 70px, #c1ad89 70px 118px, #733921 118px 164px, #eeb149 164px 206px, #384a52 206px 250px, #50727c 250px 286px, #8f7a4f 286px 330px, #4b2b30 330px 362px); }
+.title { margin: 0; padding: 0 23px; border-bottom: 1px solid #8a8580; background: #f1efed; font-size: 20px; line-height: 45px; }
+.title svg { display: inline-block; width: 11px; margin-left: 7px; fill: none; stroke: #555; stroke-width: 2; }
 
-.session { margin-bottom: 20px; text-align: right; }
-.session a { margin-left: 10px; }
-main > h1 { margin: 0 0 18px; font-size: 24px; line-height: 30px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 7px 0; border-top: 1px solid #ddd; text-align: left; vertical-align: top; }
-th { width: 40%; }
-.letter { max-width: 760px; font-size: 16px; line-height: 25px; }
-.return { margin-top: 30px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, 250px); gap: 42px; justify-content: center; max-width: 1168px; margin: 44px auto; padding: 0 20px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 197px; padding: 4px 8px 6px; border: 1px solid #8a8580; border-radius: 5px; background: #fff; color: #111; text-align: center; }
+.tile h2 { margin: 0; font-size: 15px; line-height: 20px; }
+.tile p { min-height: 20px; margin: 0; }
+.tile p b { margin: 0 4px 0 6px; color: #965630; font-size: 18px; }
+.tile .jobs { display: flex; align-items: center; gap: 7px; color: #bc0000; font-size: 18px; font-weight: 700; line-height: 18px; text-align: left; }
+.tile .jobs img { height: 44px; }
+.tile .jobs small { display: block; color: #333; font-size: 7px; font-weight: 400; line-height: 10px; }
 
-.site-footer { margin-bottom: 30px; text-align: center; }
-@media (max-width: 1180px) { main { margin: 24px 18px; } }
+.pane { display: flex; min-height: 520px; }
+.side { flex: 0 0 300px; border-right: 1px solid #8a8580; }
+.side a { display: flex; align-items: center; gap: 12px; padding: 16px 12px; border-bottom: 1px solid #bbb; background: #c9ead8; color: #111; font-weight: 700; }
+.side svg { width: 22px; }
+.detail { flex: 1; padding: 22px 26px; background: #fff; }
+.detail h2 { margin: 0 0 16px; font-size: 18px; }
+.detail table { width: 100%; max-width: 640px; margin-bottom: 26px; border-collapse: collapse; }
+.detail th, .detail td { padding: 11px 0; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+.detail th { width: 40%; }
+.button { display: inline-block; padding: 7px 26px; border: 1px solid #555; border-radius: 4px; background: #fff; }
+
+/* The letter opens as a PDF. */
+.pdf { background: #525659; }
+.pdf .bar, .pdf .strip { display: none; }
+.letter { max-width: 816px; min-height: 900px; margin: 24px auto; padding: 96px; background: #fff; font-size: 16px; line-height: 24px; }
+.letter p { margin: 0 0 16px; }
+.return { margin: 0 0 24px; text-align: center; }
+.return a { color: #fff; text-decoration: underline; }
+
 @media (max-width: 700px) {
-  .site-header { font-size: 15px; }
-  .panels { grid-template-columns: 1fr; gap: 20px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px auto; padding: 0 12px; }
+  .tile { height: 172px; }
+  .tile svg { max-width: 100%; }
+  .tile .jobs { font-size: 13px; line-height: 14px; }
+  .tile .jobs img { height: 34px; }
+  .tile .jobs small { font-size: 5px; }
+  .title { padding: 0 14px; font-size: 18px; }
+  .pane { display: block; }
+  .side { border: 0; }
+  .detail { padding: 20px 14px; }
+  .letter { min-height: 0; margin: 10px; padding: 32px 24px; }
 }
-@media print { .site-header, .site-footer, .session, .return { display: none; } }
-
-/* The header says "Login" only on the login page. */
-body:not(:has(.login)) .page { display: none; }
+@media print { .return { display: none; } .letter { margin: 0; padding: 0; } }

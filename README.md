@@ -1,5 +1,7 @@
 # Rejection Simulator
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/46795298-68e8-4f9d-b0df-8b9df58cb327/deploy-status)](https://app.netlify.com/projects/rejection-simulator/deploys)
+
 Get rejected from your dream school early so the real thing hurts less. Pick a school, enter a name, and click through the login, the portal and the decision letter. You will not get in.
 
 ![The home page with the school menu open](docs/home.png)
@@ -10,13 +12,13 @@ Cornell, Duke, Harvard, Johns Hopkins, Northwestern, Notre Dame, NYU, Princeton,
 
 ## Run it
 
-Download the repo and open `index.html`. There's nothing to install.
+Go to https://rejection.is-cool.dev/, or download the repo and open `index.html`. There's nothing to install.
 
 ## How real is it?
 
-The logins are modeled on each school's public login page. The portals are partly guesses, since the real ones need an account, and Wisconsin's is mostly a guess.
+The logins are modeled on each school's public login page. The portals need an account, so they are based on saved copies, screenshots and what applicants have posted.
 
-The letters follow real ones that applicants have posted, reworded and without anyone's signature. Where rejection letters could not be found, they were written from scratch.
+Most of the letters are real, word for word, with some application numbers updated. Wisconsin's is pieced together from parts of several, in new wording, and Walla Walla's is made up. A comment in each `decision.html` says where the letter came from.
 
 The login fields are locked and fill themselves in. Your name and email stay in your browser tab.
 

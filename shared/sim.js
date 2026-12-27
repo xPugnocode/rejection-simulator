@@ -23,11 +23,13 @@ function typePassword(field) {
   }, 800);
 }
 
+// A number made up from the name, so it stays the same on every page.
+const numberFrom = (name, size) => [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % size, 7);
+
 // A made-up campus login: the applicant's initials and four digits.
 function netId(name) {
   const initials = name.toLowerCase().split(/\s+/).map((part) => part.replace(/[^a-z]/g, "").charAt(0)).join("").slice(0, 3);
-  const digits = 1000 + [...name].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9000, 7);
-  return `${initials || "jd"}${digits}`;
+  return `${initials || "jd"}${1000 + numberFrom(name, 9000)}`;
 }
 
 // School pages set <body data-school="id"> and define `shell` in their shell.js.
@@ -43,18 +45,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const name = store.get("name", "John Doe");
   const saved = store.get("round", "");
   const round = saved in school.rounds ? saved : Object.keys(school.rounds)[0];
+  // From August on, applicants are applying for the following fall.
+  const entry = now.getFullYear() + (now.getMonth() >= 7 ? 1 : 0);
   const text = {
     name,
     first: name.split(/\s+/)[0],
     email: store.get("email", "johndoe@example.com"),
     netid: netId(name) + (school.netidDomain || ""),
+    ref: 100000000 + numberFrom(name, 900000000),
     today: now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
-    // From August on, applicants are applying for the following fall.
-    entry: now.getFullYear() + (now.getMonth() >= 7 ? 1 : 0),
+    entry,
+    class: entry + 4,
     round: school.rounds[round],
   };
   document.querySelectorAll("[data-fill]").forEach((el) => {
     el[el.matches("input") ? "value" : "textContent"] = text[el.dataset.fill];
+  });
+  // Checklist dates, counted back from today.
+  document.querySelectorAll("[data-ago]").forEach((el) => {
+    const day = new Date(now);
+    day.setDate(day.getDate() - el.dataset.ago);
+    el.textContent = day.toLocaleDateString("en-US", { year: "numeric", month: "2-digit", day: "2-digit" });
   });
   document.querySelectorAll("[data-round]").forEach((el) => { el.hidden = !el.dataset.round.split(" ").includes(round); });
 

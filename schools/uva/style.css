@@ -10,6 +10,7 @@ main { min-height: 421px; padding: 15px 25px 60px; }
 .login { --row: 28px; }
 .login input { width: 207px; }
 .letter { line-height: 23px; }
+.signature { height: 80px; margin: 0 0 12px; }
 
 .site-footer { display: grid; grid-template-columns: 180px 1fr 180px; gap: 0 30px; padding: 25px 77px 22px 100px; background: #232d4b; color: #fff; font-size: 14px; line-height: 21px; text-align: center; }
 .site-footer img { width: 180px; }

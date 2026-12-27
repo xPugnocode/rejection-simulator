@@ -21,6 +21,9 @@ main { max-width: 986px; margin: 0 auto; padding: 35px 0 65px; }
 .login input { height: 45px; border-color: #959595; border-radius: 3px; color: #333; padding: 0 10px; font: 17px Cabin, sans-serif; }
 .login button { height: 37px; padding: 0 10px; background: #b11b1b; color: #fff; font-size: 18px; text-transform: uppercase; }
 
+.letterhead { max-width: 100%; margin: 0 0 28px; }
+.signature { margin: -6px 0 10px; }
+
 .resources { padding-bottom: 64px; text-align: center; }
 .resources h2 { margin: 0 0 18px; font-size: 38px; line-height: 50px; padding-top: 4px; }
 .resources h2::after { content: ""; display: block; width: 128px; margin: 0 auto; border-top: 3px solid #b11b1b; }

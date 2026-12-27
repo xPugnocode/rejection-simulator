@@ -17,23 +17,35 @@
 <body data-school="northwestern">
 <main>
   <div class="session"><span data-fill="name">John Doe</span> <a href="login.html">Logout</a></div>
-  <!-- Same order and reasoning as a Northwestern denial letter from 2020, reworded.
-       Edit the paragraphs below to change the letter. -->
+  <!-- Northwestern's real denial letter, word for word, from the owner's copy. The name and
+       date are filled in and the numbers are newer (it was 40,000 and 2,000):
+       https://dailynorthwestern.com/2026/03/25/lateststories/northwestern-admit-rate-stays-around-7-for-class-of-2030/
+       It names no round, so both rounds show it. The layout follows
+       https://ivyhub-simulators.andressevilla.com/northwestern/decision.html -->
   <article class="letter">
-    <p class="date"><span data-fill="today"></span><a href="#" onclick="print()">Download PDF</a></p>
+    <p class="date"><strong data-fill="today"></strong><a href="#" onclick="print()">Download PDF</a></p>
 
-    <p>Dear <span data-fill="first">John</span>:</p>
+    <div class="sheet">
+      <img src="assets/letterhead.jpg" alt="Northwestern University">
 
-    <p>The Admission Committee has finished evaluating your application, and I am sorry to write that we cannot offer you a place in Northwestern’s first-year class.</p>
+      <p>Dear <span data-fill="first">John</span>,</p>
 
-    <p>Our class is small and the group of students hoping to join it is both large and exceptionally strong. Please do not take this decision as criticism of you or of what you have achieved. It mostly tells you how difficult it was to choose.</p>
+      <p>The admission committee has concluded its evaluation of applicants to Northwestern University. Unfortunately, we are unable to offer you a place in the first-year class.</p>
 
-    <p>We read every part of your application before reaching this conclusion. Because so many students applied, we are not able to explain individual decisions, and I hope you will understand why.</p>
+      <p>This year, we received over 54,000 applications for an entering class of roughly 2,100 students. Given the relatively small size of the incoming class and the strength of the applicant pool, we cannot admit all of the qualified applicants who apply to Northwestern. As such, you should not feel our decision reflects negatively on you or your potential as a college student. We simply are unable to admit all of the students who present a solid record of achievement.</p>
 
-    <p>We are grateful for the time and thought you gave to your application. All of us here wish you success in college and beyond.</p>
+      <p>The task of selecting a class is a challenging one for the admission committee. We carefully reviewed every piece of information you submitted with your application. Unfortunately, we cannot provide explanations about individual admission decisions; however, <a href="https://ugadmission.northwestern.edu/www/documents/Statement_from_the_Dean_RD_2020.pdf" target="_blank"><em>A Statement from the Dean</em></a>, linked to this letter, may answer some of your questions about our selection process.</p>
 
-    <p>Sincerely,</p>
-    <p>Office of Undergraduate Admission<br>Northwestern University</p>
+      <p>The admission committee appreciates the time and effort you put into applying to Northwestern. We wish you every success as you pursue your education.</p>
+
+      <p>Sincerely,</p>
+      <div class="signatures">
+        <img src="assets/signature-watson.jpg" alt="Christopher Watson's signature">
+        <img src="assets/signature-kinsley.jpg" alt="Elisabeth Kinsley's signature">
+        <p>Christopher Watson<br>Associate Vice President &amp;<br>Dean of Undergraduate Enrollment</p>
+        <p>Elisabeth Kinsley<br>Associate Dean &amp;<br>Director of Undergraduate Admission</p>
+      </div>
+    </div>
   </article>
   <p class="return"><a href="portal.html">Return to Application Status</a></p>
 </main>

@@ -13,6 +13,10 @@ main { max-width: 870px; min-height: 553px; margin: 0 auto; padding: 75px 0 60px
 .login input { height: 50px; border: 0; background: #f7f6f5; font: 300 16px "Libre Franklin", sans-serif; }
 .login button { width: 71px; height: 44px; padding: 0; background: #202020; color: #fcfcfc; font: 300 15.5px "Libre Franklin", sans-serif; }
 
+.letterhead { max-width: 100%; margin: 0 0 30px; mix-blend-mode: multiply; }
+.signature { margin: -14px 0 6px; }
+.address { margin-top: 40px; font-size: 14px; line-height: 22px; }
+
 .site-footer { padding: 0 100px; background: #202020; color: #f7f6f5; font-size: 13.5px; line-height: 20px; }
 .site-footer a { color: #f7f6f5; }
 .site-footer p { margin: 0; }

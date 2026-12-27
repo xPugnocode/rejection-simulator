@@ -13,8 +13,9 @@ main { padding: 35px 70px 65px; }
 .login label { color: #696969; }
 .login input { height: 26px; font: 16px "Source Sans 3", sans-serif; }
 .login button { width: 69px; height: 28px; font: 700 16px/12px "Source Sans 3", sans-serif; }
-.account { margin-top: 30px; }
-.account h2 { margin: 0 0 8px; font-size: 22px; }
+
+.sheet { margin-top: 30px; padding: 30px 27px; border: 1px solid #000; }
+.signature { margin: 0 0 16px; }
 
 .local { display: grid; grid-template-columns: 270px 270px 170px 370px; gap: 0 30px; min-height: 221px; padding: 30px 55px 0; border-top: 1px solid #dcdad2; background: #f2f1eb; color: #5f574f; }
 .local h3 { margin: 0 0 5px; color: #820000; font-size: 16px; font-weight: 600; line-height: 16px; text-transform: uppercase; }

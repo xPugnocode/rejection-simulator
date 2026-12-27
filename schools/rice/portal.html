@@ -17,13 +17,32 @@
 <body data-school="rice">
 <main>
   <div class="session"><span data-fill="name">John Doe</span> <a href="login.html">Logout</a></div>
+  <div class="tabs"><b>My Application</b><a href="#">My Financial Aid</a><a href="#">My Test Scores</a><a href="#">My Interview</a><a href="#">My Account</a><a href="#">Contact Us</a></div>
   <h1>Application Status</h1>
   <p>Welcome, <span data-fill="name">John Doe</span>. Thank you for applying to Rice University.</p>
   <div class="update">
     <h2>Status Update</h2>
-    <p>An update to your application was posted <span data-fill="today"></span>.</p>
+    <p>New updates to your application were posted <span data-fill="today"></span>.</p>
     <p><a href="decision.html">View Update &gt;&gt;</a></p>
   </div>
+  <h2>Application Checklist</h2>
+  <table class="checklist">
+    <tr><th>Status</th><th>Details</th><th>Date</th></tr>
+    <tr><td>Received</td><td>Application Fee</td><td data-ago="84"></td></tr>
+    <tr><td>Received</td><td>Common Application</td><td data-ago="84"></td></tr>
+    <tr><td>Received</td><td>Common Application Writing Supplement</td><td data-ago="84"></td></tr>
+    <tr data-round="ed1 ed2"><td>Received</td><td>Early Decision Agreement</td><td data-ago="83"></td></tr>
+    <tr><td>Received</td><td>High School Transcript</td><td data-ago="80"></td></tr>
+    <tr><td>Received</td><td>SAT or ACT</td><td data-ago="77"></td></tr>
+    <tr><td>Received</td><td>Counselor Recommendation</td><td data-ago="80"></td></tr>
+    <tr><td>Received</td><td>School Report</td><td data-ago="80"></td></tr>
+    <tr><td>Received</td><td>Teacher Evaluation - First</td><td data-ago="86"></td></tr>
+    <tr><td>Received</td><td>Teacher Evaluation - Second</td><td data-ago="78"></td></tr>
+  </table>
+  <h2>Upload Materials</h2>
+  <p>If we asked you for a document, you can <a href="#">upload it here</a>.</p>
+  <h2>Your Application Profile</h2>
+  <p><span data-fill="name">John Doe</span><br>ID: <span data-fill="ref"></span><br><span data-fill="email">johndoe@example.com</span><br><span data-fill="entry"></span> Fall - <span data-fill="round">Regular Decision</span></p>
   <p>Questions about your application? Email <a href="#">admission@rice.edu</a> or call 713-348-7423.</p>
   <p class="tools"><b>Account Tools:</b><a href="#">Change Email Address</a><a href="#">Change Password</a><a href="login.html">Logout</a></p>
 </main>

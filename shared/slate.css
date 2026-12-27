@@ -1,4 +1,4 @@
-/* The login form, status box and letter of Technolutions Slate, which most
+/* The login form, status box, checklist and letter of Technolutions Slate, which most
    schools' portals run on. Each school's style.css loads after this one.
    --gap, --row and --action are the spaces around the login form's rows. */
 
@@ -20,6 +20,16 @@ img, svg { display: block; }
 .update { clear: both; margin: 20px 0; padding: 10px 15px; background: #ffc; color: #000; }
 .update h2 { margin: 0 0 8px; font: inherit; font-weight: 700; }
 .update p { margin: 0 0 6px; }
+.tabs { clear: both; display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 24px 0; border-bottom: 1px solid #ccc; }
+.tabs b { padding-bottom: 6px; border-bottom: 3px solid; }
+.tabs a { text-decoration: none; }
+main > h2 { margin: 30px 0 8px; font-size: 1.3em; line-height: 1.3; }
+.checklist { width: 100%; margin: 0 0 24px; border-collapse: collapse; }
+.checklist th, .checklist td { padding: 5px 10px 5px 0; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
+.checklist th:first-child { width: 120px; }
+.checklist th:last-child { width: 110px; }
+.checklist td:first-child { white-space: nowrap; }
+.checklist td:first-child::before { content: "\2713"; margin-right: 7px; color: #529214; font-weight: 700; }
 .tools { margin: 30px 0; text-align: center; }
 .tools > * { display: inline-block; margin: 0 7px; }
 
@@ -28,6 +38,9 @@ img, svg { display: block; }
 .return { margin: 30px 0; }
 
 @media (max-width: 600px) {
+  .checklist { font-size: 14px; line-height: 1.4; }
+  .checklist th:first-child { width: 92px; }
+  .checklist th:last-child { width: 82px; }
   .login .row { display: block; padding: 6px 5px; }
   .login label { display: block; margin-bottom: 4px; }
   .login .forgot { display: inline-block; margin: 6px 0 0; }

@@ -24,9 +24,12 @@ main { max-width: 930px; min-height: 500px; margin: 0 auto; padding: 32px 0 40px
 .login .forgot { text-decoration: none; border-bottom: 1px dotted #4e2a84; }
 .login button { width: 100px; height: 40px; padding: 0; border: 1px solid #401f68; background: #fff; color: #401f68; font: 700 16px "Hanken Grotesk", sans-serif; text-transform: uppercase; }
 .login button::after { content: "\2192"; margin-left: 7px; font-family: Arial, sans-serif; font-weight: 400; }
-.tabs { display: flex; gap: 30px; margin-bottom: 24px; border-bottom: 1px solid #b6acd1; }
-.tabs b { padding-bottom: 8px; border-bottom: 3px solid #4e2a84; }
-.tabs a { text-decoration: none; }
+.tabs { border-color: #b6acd1; }
+.tabs b { border-color: #4e2a84; }
+
+.sheet { max-width: 650px; margin: 0 auto; color: #000; font: 14px/24px Georgia, serif; }
+.sheet > img { width: 100%; margin-bottom: 14px; }
+.signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10%; }
 
 .site-footer { background: #401f68 url(assets/footer.webp) center / cover; background-blend-mode: multiply; color: #fff; font-size: 14px; line-height: 19.6px; }
 .site-footer a { color: #fff; }

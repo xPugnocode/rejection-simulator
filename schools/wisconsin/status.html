@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Application Status (Simulator)</title>
+<link rel="stylesheet" href="../../shared/sim.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/schools.js"></script>
+<script src="../../shared/sim.js"></script>
+<script src="shell.js"></script>
+</head>
+<body class="inner" data-school="wisconsin">
+<main>
+  <h1 class="title">Admissions</h1>
+  <!-- Applicants describe this page as plain: the round, the date submitted, the status and
+       a View Decision Letter button. Nobody has posted a picture, so the spacing is ours. -->
+  <div class="pane">
+    <nav class="side"><a href="status.html"><svg viewBox="0 0 22 22"><rect x="1" y="2" width="20" height="18" fill="#fff" stroke="#0a6ebd" stroke-width="2"/><path d="M1 7h20M5 11h5M5 15h5M13 11h5M13 15h5" stroke="#0a6ebd" stroke-width="2"/></svg>Application Status</a></nav>
+    <section class="detail">
+      <h2>Application Status</h2>
+      <table>
+        <tr><th>Term</th><td>Fall <span data-fill="entry"></span></td></tr>
+        <tr><th>Application</th><td data-fill="round">Regular Decision</td></tr>
+        <tr><th>Date Submitted</th><td data-ago="84"></td></tr>
+        <tr><th>Status</th><td>Denied</td></tr>
+      </table>
+      <a class="button" href="decision.html">View Decision Letter</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
